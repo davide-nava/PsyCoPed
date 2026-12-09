@@ -48,7 +48,7 @@ export default defineConfig({
         }
 
         if (
-          /\/(servizi|chi-siamo|chi-sono|prenota|contatti|faq|services|about|book|contact)\/$/.test(url)
+          /\/(servizi|chi-siamo|chi-sono|lo-studio|prenota|contatti|faq|services|about|book|contact)\/$/.test(url)
         ) {
           return {
             ...item,

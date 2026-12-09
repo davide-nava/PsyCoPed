@@ -22,6 +22,7 @@ export const personSchema = (key: 'provini' | 'coccia', locale: Locale) => {
     telephone: p.phoneRaw,
     ...(p.email ? { email: p.email } : {}),
     knowsAbout: p.specializations,
+    ...(key === 'provini' ? { sameAs: ['https://www.linkedin.com/in/mirko-provini-b7385a150/'] } : {}),
     worksFor: { '@id': practiceId },
   };
 };
@@ -33,7 +34,7 @@ export const practiceSchema = (locale: Locale) => ({
   name: site.name,
   url: abs('/'),
   image: abs('/og-image.png'),
-  logo: abs('/favicon.svg'),
+  logo: abs('/images/logo-psycoped-clean.png'),
   description: getDict(locale).meta.practiceDescription,
   telephone: site.contact.phoneRaw,
   email: site.contact.email,

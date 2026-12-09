@@ -136,6 +136,7 @@ export function getProfessionals(locale: Locale): Record<ProfessionalId, Profess
 export const nav = [
   { href: '/', key: 'home' },
   { href: '/chi-sono', key: 'about' },
+  { href: '/lo-studio', key: 'studio' },
   { href: '/servizi', key: 'services' },
   { href: '/come-funziona', key: 'how' },
   { href: '/pubblicazioni', key: 'publications' },

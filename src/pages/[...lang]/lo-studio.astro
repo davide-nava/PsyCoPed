@@ -1,0 +1,232 @@
+---
+import { Image, getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { site } from '../../config/site';
+import { i18n, getLocaleStaticPaths } from '../../i18n';
+
+import imgIngresso from '../../assets/studio/studio-ingresso.png';
+import imgSalaAttesa from '../../assets/studio/studio-sala-attesa.png';
+import imgSalaVetro1 from '../../assets/studio/studio-sala-vetro-1.png';
+import imgSalaVetro2 from '../../assets/studio/studio-sala-vetro-2.png';
+import imgSalaLegno from '../../assets/studio/studio-sala-legno.png';
+import imgAreaBambini from '../../assets/studio/studio-area-bambini.png';
+
+export const getStaticPaths = getLocaleStaticPaths;
+
+const { t, l } = i18n(Astro);
+const s = t.studio;
+const crumbs = [{ name: s.crumb, href: l('/lo-studio') }];
+
+// Pre-optimize full-size WebP images for the lightbox modal
+const fullIngresso = await getImage({ src: imgIngresso, format: 'webp', width: 1400 });
+const fullSalaAttesa = await getImage({ src: imgSalaAttesa, format: 'webp', width: 1400 });
+const fullSalaVetro1 = await getImage({ src: imgSalaVetro1, format: 'webp', width: 1400 });
+const fullSalaVetro2 = await getImage({ src: imgSalaVetro2, format: 'webp', width: 1400 });
+const fullSalaLegno = await getImage({ src: imgSalaLegno, format: 'webp', width: 1400 });
+const fullAreaBambini = await getImage({ src: imgAreaBambini, format: 'webp', width: 1400 });
+
+const groups = [
+  {
+    id: 'accoglienza',
+    title: s.areas.welcomeTitle,
+    description: s.areas.welcomeDesc,
+    items: [
+      { src: imgIngresso, fullSrc: fullIngresso.src, alt: s.photos.ingresso.alt, caption: s.photos.ingresso.caption },
+      { src: imgSalaAttesa, fullSrc: fullSalaAttesa.src, alt: s.photos.salaAttesa.alt, caption: s.photos.salaAttesa.caption },
+    ],
+  },
+  {
+    id: 'colloquio',
+    title: s.areas.clinicalTitle,
+    description: s.areas.clinicalDesc,
+    items: [
+      { src: imgSalaVetro1, fullSrc: fullSalaVetro1.src, alt: s.photos.salaVetro1.alt, caption: s.photos.salaVetro1.caption },
+      { src: imgSalaVetro2, fullSrc: fullSalaVetro2.src, alt: s.photos.salaVetro2.alt, caption: s.photos.salaVetro2.caption },
+    ],
+  },
+  {
+    id: 'evolutiva',
+    title: s.areas.kidsTitle,
+    description: s.areas.kidsDesc,
+    items: [
+      { src: imgSalaLegno, fullSrc: fullSalaLegno.src, alt: s.photos.salaLegno.alt, caption: s.photos.salaLegno.caption },
+      { src: imgAreaBambini, fullSrc: fullAreaBambini.src, alt: s.photos.areaBambini.alt, caption: s.photos.areaBambini.caption },
+    ],
+  },
+];
+---
+
+<BaseLayout title={s.title} description={s.description} crumbs={crumbs}>
+  <PageHeader eyebrow={s.eyebrow} title={s.headerTitle} lead={s.lead} crumbs={crumbs} />
+
+  <section class="section">
+    <div class="container-page space-y-16">
+      <p class="text-sm font-medium text-ink-muted">{s.zoomHint}</p>
+
+      {groups.map((group) => (
+        <section aria-labelledby={`area-${group.id}`} class="space-y-6">
+          <div class="max-w-2xl">
+            <h2 id={`area-${group.id}`} class="!text-2xl md:!text-3xl">{group.title}</h2>
+            <p class="mt-2 text-ink-muted">{group.description}</p>
+          </div>
+
+          <div class="grid gap-6 md:grid-cols-2">
+            {group.items.map((item) => (
+              <figure class="group overflow-hidden rounded-2xl border border-line bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+                <button
+                  type="button"
+                  class="block w-full cursor-zoom-in text-left focus-visible:outline-offset-[-3px]"
+                  data-lightbox-trigger
+                  data-full-src={item.fullSrc}
+                  data-alt={item.alt}
+                  data-caption={item.caption}
+                  aria-label={`${s.zoomHint}: ${item.alt}`}
+                >
+                  <div class="aspect-[4/3] overflow-hidden bg-sage-100">
+                    <Image
+                      src={item.src}
+                      alt={item.alt}
+                      format="webp"
+                      widths={[560, 960]}
+                      sizes="(max-width: 768px) 100vw, 560px"
+                      class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+                    />
+                  </div>
+                </button>
+                <figcaption class="px-5 py-4 text-sm leading-relaxed text-ink-muted">
+                  {item.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section class="section bg-white" aria-labelledby="studio-info-title">
+    <div class="container-page">
+      <div class="card grid gap-8 bg-sage-100 p-6 sm:p-10 md:grid-cols-[1.4fr_1fr] md:items-center">
+        <div>
+          <p class="eyebrow">{s.infoEyebrow}</p>
+          <h2 id="studio-info-title" class="!text-2xl md:!text-3xl">{s.infoTitle}</h2>
+          <p class="mt-3 text-ink-muted">{s.infoText}</p>
+          <dl class="mt-5 space-y-2 text-sm sm:text-base">
+            <div class="flex flex-wrap gap-x-2">
+              <dt class="font-semibold text-navy-900">{s.infoAddressLabel}:</dt>
+              <dd class="text-ink">Via Provinciale 43, 21030 Cremenaga (VA)</dd>
+            </div>
+            <div class="flex flex-wrap gap-x-2">
+              <dt class="font-semibold text-navy-900">{s.infoModalitiesLabel}:</dt>
+              <dd class="text-ink">{s.infoModalitiesValue}</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="flex flex-col gap-3 sm:items-start md:items-end">
+          <a class="btn btn-primary w-full sm:w-auto" href={l('/contatti')}>{s.infoCta}</a>
+          <a
+            class="btn btn-light w-full border border-line sm:w-auto"
+            href={site.address.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t.common.openMaps}<span class="sr-only">{t.common.newTab}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <dialog
+    id="studio-lightbox"
+    aria-modal="true"
+    aria-labelledby="lightbox-caption"
+    class="m-auto max-h-[92vh] w-[94vw] max-w-4xl rounded-2xl border border-line bg-white p-0 shadow-2xl backdrop:bg-black/80"
+  >
+    <div class="relative flex flex-col">
+      <div class="flex items-center justify-between border-b border-line px-4 py-3 sm:px-6">
+        <span class="text-sm font-semibold text-navy-900" id="lightbox-counter"></span>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="lightbox-prev"
+            aria-label={s.prevImage}
+            class="grid h-10 w-10 place-items-center rounded-xl border border-line text-navy-900 transition hover:bg-sage-100"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+          </button>
+          <button
+            type="button"
+            id="lightbox-next"
+            aria-label={s.nextImage}
+            class="grid h-10 w-10 place-items-center rounded-xl border border-line text-navy-900 transition hover:bg-sage-100"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+          </button>
+          <button
+            type="button"
+            id="lightbox-close"
+            aria-label={s.closeLightbox}
+            class="grid h-10 w-10 place-items-center rounded-xl bg-navy-800 text-white transition hover:bg-navy-900"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+          </button>
+        </div>
+      </div>
+      <div class="flex max-h-[72vh] items-center justify-center bg-ink/95 p-2 sm:p-4">
+        <img id="lightbox-img" src="" alt="" class="max-h-[68vh] w-auto max-w-full rounded-lg object-contain" />
+      </div>
+      <p id="lightbox-caption" class="px-5 py-4 text-sm leading-relaxed text-ink sm:px-6"></p>
+    </div>
+  </dialog>
+</BaseLayout>
+
+<script>
+  const dialog = document.getElementById('studio-lightbox') as HTMLDialogElement | null;
+  const imgEl = document.getElementById('lightbox-img') as HTMLImageElement | null;
+  const captionEl = document.getElementById('lightbox-caption');
+  const counterEl = document.getElementById('lightbox-counter');
+  const closeBtn = document.getElementById('lightbox-close');
+  const prevBtn = document.getElementById('lightbox-prev');
+  const nextBtn = document.getElementById('lightbox-next');
+  const triggers = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-lightbox-trigger]'));
+
+  let currentIndex = 0;
+
+  function showSlide(index: number) {
+    if (!triggers.length || !imgEl || !captionEl || !counterEl) return;
+    currentIndex = (index + triggers.length) % triggers.length;
+    const btn = triggers[currentIndex];
+    imgEl.src = btn.dataset.fullSrc || '';
+    imgEl.alt = btn.dataset.alt || '';
+    captionEl.textContent = btn.dataset.caption || '';
+    counterEl.textContent = `${currentIndex + 1} / ${triggers.length}`;
+  }
+
+  triggers.forEach((btn, idx) => {
+    btn.addEventListener('click', () => {
+      showSlide(idx);
+      dialog?.showModal();
+    });
+  });
+
+  closeBtn?.addEventListener('click', () => dialog?.close());
+  prevBtn?.addEventListener('click', () => showSlide(currentIndex - 1));
+  nextBtn?.addEventListener('click', () => showSlide(currentIndex + 1));
+
+  // Close when clicking the backdrop outside the dialog content
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+
+  dialog?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      showSlide(currentIndex - 1);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      showSlide(currentIndex + 1);
+    }
+  });
+</script>

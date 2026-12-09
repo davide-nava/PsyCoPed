@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import logoClean from '../assets/logo-psycoped-clean.png';
 import { nav } from '../config/site';
 import { i18n, locales, bcp47 } from '../i18n';
 import { isActivePath, switchLocalePath } from '../utils/url';
@@ -9,22 +11,21 @@ const switchHref = switchLocalePath(Astro.url.pathname, other);
 ---
 
 <header class="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
-  <div class="container-page flex items-center justify-between gap-4 py-3">
-    <a href={l('/')} class="flex items-center gap-3 no-underline" aria-label={t.header.homeAria}>
-      <span class="grid h-10 w-10 place-items-center rounded-xl bg-navy-800 font-serif text-xl text-sage-100" aria-hidden="true">Ψ</span>
-      <span class="font-serif text-xl font-semibold text-navy-900">PsyCoPed</span>
+  <div class="container-page flex items-center justify-between gap-3 py-2.5">
+    <a href={l('/')} class="flex shrink-0 items-center no-underline" aria-label={t.header.homeAria}>
+      <Image src={logoClean} alt="Studio PsyCoPed" format="webp" loading="eager" class="h-11 w-auto sm:h-12" />
     </a>
 
     <nav aria-label={t.header.mainNav} class="hidden lg:block">
-      <ul class="flex items-center gap-1">
+      <ul class="flex items-center gap-0.5 xl:gap-1">
         {nav.map((item) => (
           <li>
             <a
               href={l(item.href)}
               aria-current={isActive(item.href) ? 'page' : undefined}
               class:list={[
-                'rounded-full px-3 py-2 text-[0.95rem] font-medium no-underline',
-                isActive(item.href) ? 'bg-sage-100 text-navy-900' : 'text-slate-700 hover:bg-sage-100',
+                'rounded-full px-2.5 py-2 text-[0.9rem] font-medium whitespace-nowrap no-underline transition-colors xl:px-3 xl:text-[0.95rem]',
+                isActive(item.href) ? 'bg-sage-100 font-semibold text-navy-900' : 'text-ink-muted hover:bg-sage-100 hover:text-navy-900',
               ]}>{t.nav[item.key]}</a>
           </li>
         ))}

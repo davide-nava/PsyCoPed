@@ -35,6 +35,7 @@ export const en: Dict = {
   nav: {
     home: 'Home',
     about: 'About us',
+    studio: 'The Studio',
     services: 'Services',
     how: 'How it works',
     publications: 'Publications',
@@ -268,6 +269,10 @@ export const en: Dict = {
     localTitle: 'Psychologist in Cremenaga, province of Varese, and online',
     servicesEyebrow: 'Psychological support services',
     servicesTitle: 'By your side every step of the way',
+    studioEyebrow: 'Our spaces',
+    studioTitle: 'A space designed to welcome you',
+    studioLead: 'Quiet, bright and carefully curated rooms in Cremenaga (VA), Italy, so you feel at ease from your very first visit.',
+    studioCta: 'Explore the studio rooms',
     faqEyebrow: 'Frequently asked questions',
     faqTitle: 'Before you start',
     faqAll: 'All FAQs →',
@@ -282,6 +287,8 @@ export const en: Dict = {
     areas: 'Areas of work',
     phoneLabel: 'Tel. / WhatsApp:',
     bookWith: 'Book with',
+    readFullCv: 'Read full CV',
+    linkedinLabel: 'LinkedIn Profile',
     approachTitle: 'Clinical approach and philosophy of the studio',
     approach1:
       'The studio’s work starts from listening to the person and from jointly defining goals. Each path is built around the individual story, integrating — when useful — psychological, neuropsychological, pedagogical, hypnotic and coaching tools.',
@@ -294,6 +301,61 @@ export const en: Dict = {
       'Processing of personal data in accordance with the GDPR.',
       'No promise of immediate results: therapy is a process that takes time and active participation.',
     ],
+  },
+  studio: {
+    title: 'The Studio in Cremenaga (VA) — Spaces and Rooms',
+    description:
+      'Explore the rooms of Studio PsyCoPed at Via Provinciale 43 in Cremenaga (Varese, Italy): waiting area, counselling rooms, neuropsychological assessment and developmental space.',
+    crumb: 'The Studio',
+    eyebrow: 'Via Provinciale 43 · Cremenaga (VA)',
+    headerTitle: 'Inside Studio PsyCoPed',
+    lead: 'Spaces designed to ensure confidentiality, warmth and peace of mind: a welcoming setting where you can feel heard from the very first moment.',
+    zoomHint: 'Click on a photograph to enlarge it',
+    closeLightbox: 'Close image',
+    prevImage: 'Previous image',
+    nextImage: 'Next image',
+    areas: {
+      welcomeTitle: 'Reception and waiting room',
+      welcomeDesc: 'A calm first contact in a bright, private setting that immediately puts you at ease.',
+      clinicalTitle: 'Counselling and neuropsychological assessment rooms',
+      clinicalDesc: 'Soundproof, naturally lit rooms dedicated to clinical interviews, coaching and cognitive assessment.',
+      kidsTitle: 'Developmental and relaxation area',
+      kidsDesc: 'A dedicated space for children, adolescents, relaxation techniques and clinical hypnosis.',
+    },
+    photos: {
+      ingresso: {
+        alt: 'Entrance of Studio PsyCoPed in Cremenaga (VA), Italy, with frosted glass and forest green logo',
+        caption: 'The entrance at Via Provinciale 43 in Cremenaga, easily reachable from Varese and the nearby Swiss border.',
+      },
+      salaAttesa: {
+        alt: 'Bright waiting room at Studio PsyCoPed in Cremenaga with yellow armchairs and decorative fountain',
+        caption: 'The waiting room: a warm, quiet space designed to encourage calm before your session.',
+      },
+      salaVetro1: {
+        alt: 'Bright counselling room at Studio PsyCoPed in Cremenaga with glass desk and ergonomic seating',
+        caption: 'Main counselling room with natural light, ideal for psychological counselling and neuropsychological assessment.',
+      },
+      salaVetro2: {
+        alt: 'Detail of the counselling and neuropsychological assessment room at Studio PsyCoPed',
+        caption: 'Dedicated desk for cognitive testing, neuropsychological batteries and professional coaching.',
+      },
+      salaLegno: {
+        alt: 'Warm wooden-desk counselling room at Studio PsyCoPed in Cremenaga',
+        caption: 'Natural wood room for individual therapy, pedagogical counselling and personal growth paths.',
+      },
+      areaBambini: {
+        alt: 'Developmental and relaxation area for children and adolescents at Studio PsyCoPed in Cremenaga',
+        caption: 'Space dedicated to children and teens, psycho-pedagogical activities and relaxation sessions.',
+      },
+    },
+    infoEyebrow: 'Where we meet',
+    infoTitle: 'In Cremenaga or online',
+    infoText:
+      'Our practice at Via Provinciale 43, 21030 Cremenaga (VA), Italy is easily accessible from Luino, Ponte Tresa, Varese and Ticino. Sessions are also available online via video consultation.',
+    infoAddressLabel: 'Address',
+    infoModalitiesLabel: 'Format',
+    infoModalitiesValue: 'In-person by appointment or online from Italy and abroad',
+    infoCta: 'Book a first consultation',
   },
   services: {
     title: 'Psychology and neuropsychology services',

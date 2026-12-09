@@ -38,6 +38,7 @@ export const it = {
   nav: {
     home: 'Home',
     about: 'Chi siamo',
+    studio: 'Lo Studio',
     services: 'Servizi',
     how: 'Come funziona',
     publications: 'Pubblicazioni',
@@ -271,6 +272,10 @@ export const it = {
     localTitle: 'Psicologo a Cremenaga, in provincia di Varese, e online',
     servicesEyebrow: 'Servizi di sostegno psicologico',
     servicesTitle: 'Al vostro fianco ad ogni passo',
+    studioEyebrow: 'Gli ambienti',
+    studioTitle: 'Uno spazio pensato per accogliere',
+    studioLead: 'Ambienti riservati, luminosi e curati nel dettaglio a Cremenaga (VA), per sentirvi a vostro agio fin dal primo incontro.',
+    studioCta: 'Scopri gli ambienti dello studio',
     faqEyebrow: 'Domande frequenti',
     faqTitle: 'Prima di iniziare',
     faqAll: 'Tutte le FAQ →',
@@ -285,6 +290,8 @@ export const it = {
     areas: 'Ambiti',
     phoneLabel: 'Tel. / WhatsApp:',
     bookWith: 'Prenota con',
+    readFullCv: 'Leggi il CV completo',
+    linkedinLabel: 'Profilo LinkedIn',
     approachTitle: 'Approccio clinico e filosofia dello studio',
     approach1:
       'Il lavoro dello studio parte dall’ascolto della persona e dalla definizione condivisa degli obiettivi. Ogni percorso è costruito sulla singola storia, integrando — quando utile — strumenti psicologici, neuropsicologici, pedagogici, ipnotici e di coaching.',
@@ -297,6 +304,61 @@ export const it = {
       'Trattamento dei dati personali secondo il GDPR.',
       'Nessuna promessa di risultati immediati: la terapia è un processo che richiede tempo e partecipazione attiva.',
     ],
+  },
+  studio: {
+    title: 'Lo Studio a Cremenaga (VA) — Ambienti e Sale',
+    description:
+      'Scopri gli spazi dello Studio PsyCoPed in Via Provinciale 43 a Cremenaga (Varese): sala d’attesa, sale colloquio, valutazione neuropsicologica e spazio età evolutiva.',
+    crumb: 'Lo Studio',
+    eyebrow: 'Via Provinciale 43 · Cremenaga (VA)',
+    headerTitle: 'Gli ambienti dello Studio PsyCoPed',
+    lead: 'Spazi progettati per garantire riservatezza, accoglienza e serenità: un luogo caldo e curato dove sentirsi ascoltati fin dal primo momento.',
+    zoomHint: 'Clicca su una fotografia per ingrandirla',
+    closeLightbox: 'Chiudi immagine',
+    prevImage: 'Immagine precedente',
+    nextImage: 'Immagine successiva',
+    areas: {
+      welcomeTitle: 'Accoglienza e sala d’attesa',
+      welcomeDesc: 'Un primo contatto disteso, in un ambiente luminoso e riservato che mette subito a proprio agio.',
+      clinicalTitle: 'Sale colloquio e valutazione neuropsicologica',
+      clinicalDesc: 'Stanze insonorizzate e luminose dedicate ai colloqui clinici, al coaching e ai percorsi di valutazione cognitiva.',
+      kidsTitle: 'Spazio età evolutiva e rilassamento',
+      kidsDesc: 'Un’area dedicata ai bambini, ai ragazzi e alle tecniche di rilassamento e ipnosi clinica.',
+    },
+    photos: {
+      ingresso: {
+        alt: 'Ingresso dello Studio PsyCoPed a Cremenaga (VA) con vetrata e logo verde bosco',
+        caption: 'L’ingresso dello studio in Via Provinciale 43 a Cremenaga, facilmente raggiungibile anche dal vicino confine svizzero.',
+      },
+      salaAttesa: {
+        alt: 'Sala d’attesa luminosa dello Studio PsyCoPed a Cremenaga con sedute gialle e fontana decorativa',
+        caption: 'La sala d’attesa: un ambiente caldo e silenzioso pensato per favorire la calma prima del colloquio.',
+      },
+      salaVetro1: {
+        alt: 'Sala colloquio luminosa dello Studio PsyCoPed a Cremenaga con tavolo in vetro e poltrone ergonomiche',
+        caption: 'Sala colloquio principale con illuminazione naturale, ideale per consulenza psicologica e valutazione neuropsicologica.',
+      },
+      salaVetro2: {
+        alt: 'Dettaglio della sala colloquio e valutazione neuropsicologica presso lo Studio PsyCoPed',
+        caption: 'Postazione dedicata ai test cognitivi, alla somministrazione di batterie neuropsicologiche e al professional coaching.',
+      },
+      salaLegno: {
+        alt: 'Studio con scrivania in legno per colloqui clinici e pedagogici presso lo Studio PsyCoPed a Cremenaga',
+        caption: 'Sala in legno naturale per colloqui individuali, consulenza pedagogica e percorsi di crescita personale.',
+      },
+      areaBambini: {
+        alt: 'Spazio età evolutiva e area morbida per bambini e rilassamento nello Studio PsyCoPed a Cremenaga',
+        caption: 'Area dedicata all’età evolutiva, alle attività psicopedagogiche per bambini e ragazzi e alle sedute di rilassamento.',
+      },
+    },
+    infoEyebrow: 'Dove riceviamo',
+    infoTitle: 'In studio a Cremenaga o online',
+    infoText:
+      'Gli ambienti di Via Provinciale 43, 21030 Cremenaga (VA) sono facilmente raggiungibili da Luino, Ponte Tresa, Varese e dal Canton Ticino. È sempre possibile svolgere i colloqui anche in videoconsulenza.',
+    infoAddressLabel: 'Indirizzo',
+    infoModalitiesLabel: 'Modalità',
+    infoModalitiesValue: 'In presenza su appuntamento oppure online in tutta Italia e all’estero',
+    infoCta: 'Prenota un primo colloquio',
   },
   services: {
     title: 'Servizi di psicologia e neuropsicologia',
