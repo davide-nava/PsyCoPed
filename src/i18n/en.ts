@@ -302,6 +302,16 @@ export const en: Dict = {
       'No promise of immediate results: therapy is a process that takes time and active participation.',
     ],
   },
+  cv: {
+    title: 'Curriculum Vitae – Dr. Mirko Provini',
+    description:
+      'Full Curriculum Vitae of Dr. Mirko Provini: professional registrations (OPL no. 24451), academic education, Master in Clinical Neuropsychology, clinical hypnosis, coaching and publications.',
+    crumb: 'CV Dr. Mirko Provini',
+    eyebrow: 'Academic and Professional Profile',
+    headerTitle: 'Curriculum Vitae – Dr. Mirko Provini',
+    lead: 'Clinical Psychologist (OPL no. 24451), Pedagogist, Hypnologist and Professional Coach. Academic education, specialisations, affiliations and awards.',
+    backToAbout: 'Back to About us',
+  },
   studio: {
     title: 'The Studio in Cremenaga (VA) — Spaces and Rooms',
     description:

@@ -1,0 +1,211 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { getProfessionals } from '../../config/site';
+import { personSchema } from '../../lib/schema';
+import { i18n, getLocaleStaticPaths } from '../../i18n';
+
+export const getStaticPaths = getLocaleStaticPaths;
+
+const { locale, t, l } = i18n(Astro);
+const a = t.about;
+const cv = t.cv;
+const provini = getProfessionals(locale).provini;
+const isIt = locale === 'it';
+const crumbs = [
+  { name: a.crumb, href: l('/chi-sono') },
+  { name: cv.crumb, href: l('/cv-mirko-provini') },
+];
+---
+
+<BaseLayout
+  title={cv.title}
+  description={cv.description}
+  pageType="ProfilePage"
+  crumbs={crumbs}
+  schemas={[{ '@context': 'https://schema.org', ...personSchema('provini', locale) }]}
+>
+  <PageHeader title={cv.headerTitle} lead={cv.lead} eyebrow={cv.eyebrow} crumbs={crumbs} />
+
+  <section class="section bg-surface" aria-labelledby="cv-mirko-heading">
+    <div class="container-page">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <a
+          class="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-white px-5 py-2.5 text-sm font-semibold text-navy-900 no-underline transition-colors hover:border-navy-800 hover:bg-sage-100"
+          href={l('/chi-sono')}
+        >
+          <span aria-hidden="true">←</span>
+          <span>{cv.backToAbout}</span>
+        </a>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a class="btn btn-primary" href={l(`/prenota?professional=${provini.id}`)}>
+            {a.bookWith} {provini.shortName}
+          </a>
+          <a
+            class="inline-flex min-h-12 items-center gap-2 rounded-full border border-line bg-white px-5 py-3 text-base font-semibold text-navy-900 no-underline transition-colors hover:border-navy-800 hover:bg-sage-100"
+            href="https://www.linkedin.com/in/mirko-provini-b7385a150/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="text-[#0A66C2]">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+            </svg>
+            <span>{a.linkedinLabel}</span>
+            <span class="sr-only">{t.common.newTab}</span>
+          </a>
+        </div>
+      </div>
+
+      <h2 id="cv-mirko-heading" class="sr-only">{cv.headerTitle}</h2>
+
+      <div class="mt-8 grid gap-6 lg:grid-cols-2">
+        <!-- Iscrizioni, Albi e Affiliazioni -->
+        <article class="card bg-white p-6 sm:p-8">
+          <div class="mb-5 flex items-center gap-3">
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-sage-100 text-navy-800" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </span>
+            <h3 class="!text-xl">
+              {isIt ? 'Iscrizioni, Albi e Affiliazioni' : 'Registrations, Boards and Affiliations'}
+            </h3>
+          </div>
+          {isIt ? (
+            <ul class="space-y-3 text-ink">
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Psicologo Clinico regolarmente iscritto all’Albo dell’Ordine degli Psicologi della Regione Lombardia con il n. <strong>24451</strong>.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Iscritto al Registro Nazionale per Coach Professionisti con il n. <strong>B-0363A - CPC</strong>.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Socio onorario della Società Psicologi in Area Neuropsicologica (SPAN).</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Membro dell’UNPE (Unione Pedagogisti).</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Membro terapista accreditato presso la CTAA (Complementary Therapists Accredited Association, membership number: <strong>10663169</strong>).</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Dal 2024 membro associato della prestigiosa Parapsychological Association, organizzazione internazionale formata da scienziati, ricercatori e professori universitari che studiano scientificamente fenomeni paranormali (medianità, psicodinamica, psicocinesi, esperienze di pre-morte, ecc.).</span></li>
+            </ul>
+          ) : (
+            <ul class="space-y-3 text-ink">
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Clinical Psychologist registered with the Order of Psychologists of the Lombardy Region (OPL), no. <strong>24451</strong>.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Registered in the National Register for Professional Coaches, no. <strong>B-0363A - CPC</strong>.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Honorary Member of the Società Psicologi in Area Neuropsicologica (SPAN).</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Member of UNPE (Unione Pedagogisti).</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Accredited Therapist Member of CTAA (Complementary Therapists Accredited Association, membership number: <strong>10663169</strong>).</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Since 2024, Associate Member of the Parapsychological Association, an international organisation of scientists, researchers and university professors scientifically studying paranormal phenomena (mediumship, psychodynamics, psychokinesis, near-death experiences, etc.).</span></li>
+            </ul>
+          )}
+        </article>
+
+        <!-- Formazione Accademica -->
+        <article class="card bg-white p-6 sm:p-8">
+          <div class="mb-5 flex items-center gap-3">
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-sage-100 text-navy-800" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+              </svg>
+            </span>
+            <div>
+              <h3 class="!text-xl">
+                {isIt ? 'Formazione Accademica' : 'Academic Education'}
+              </h3>
+              <p class="text-sm text-ink-muted">
+                {isIt
+                  ? 'Conseguita presso l’Università Cattolica del Sacro Cuore di Milano e l’Università Niccolò Cusano di Roma'
+                  : 'Completed at Università Cattolica del Sacro Cuore (Milan) and Università Niccolò Cusano (Rome)'}
+              </p>
+            </div>
+          </div>
+          {isIt ? (
+            <ul class="space-y-3 text-ink">
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Laurea Triennale in Scienze dei Fenomeni Sociali e dei Processi Organizzativi (Facoltà di Sociologia).</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Laurea Magistrale in Pedagogia (Facoltà di Scienze della Formazione) con tesi a carattere neuroscientifico dal titolo: <em>“La neurobiologia della depressione”</em>.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Laurea Magistrale in Psicologia Clinica e della Riabilitazione (Facoltà di Psicologia) con tesi a carattere neuropsicologico dal titolo: <em>“Ipnosi: dalla neurofisiologia all’integrazione nella CBT (Cognitive Behaviour Therapy) nel trattamento depressivo MDD”</em>.</span></li>
+            </ul>
+          ) : (
+            <ul class="space-y-3 text-ink">
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Bachelor’s Degree in Social Phenomena and Organisational Processes (Faculty of Sociology).</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Master’s Degree in Pedagogy (Faculty of Education) with a neuroscientific thesis entitled: <em>“La neurobiologia della depressione”</em> (The Neurobiology of Depression).</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Master’s Degree in Clinical and Rehabilitation Psychology (Faculty of Psychology) with a neuropsychological thesis entitled: <em>“Ipnosi: dalla neurofisiologia all’integrazione nella CBT (Cognitive Behaviour Therapy) nel trattamento depressivo MDD”</em>.</span></li>
+            </ul>
+          )}
+        </article>
+
+        <!-- Master, Specializzazioni e Certificazioni -->
+        <article class="card bg-white p-6 sm:p-8">
+          <div class="mb-5 flex items-center gap-3">
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-sage-100 text-navy-800" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="6" />
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+              </svg>
+            </span>
+            <h3 class="!text-xl">
+              {isIt ? 'Master, Specializzazioni e Certificazioni' : 'Master’s Degrees, Specialisations and Certifications'}
+            </h3>
+          </div>
+          {isIt ? (
+            <ul class="space-y-3 text-ink">
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Master (Mhs) in Neuropsicologia Clinica presso l'Istituto Spazio Iris di Milano, con tirocinio professionale presso l'ambulatorio di Neuropsicologia / valutazione cognitiva del Centro di Riabilitazione "Le Terrazze" di Cunardo.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Professional Certificate in Psicopatologia Clinica presso il Centro Universitario Internazionale di Arezzo.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Master in Professional Coaching presso il Centro Universitario Internazionale di Arezzo.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Formazione come Ipnologo presso l’Accademia di Psicotecnica di Milano e in Ipnosi Clinica presso il Centro di Medicina Psicosomatica sempre a Milano.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Certificazione come EFT/TFT Tapping Master Practitioner presso “The Priority Academy”.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Certificazione come Cognitive Motor Trainer presso l’Istituto ITARD (Scuola di Pedagogia Clinica ed Ente accreditato MIUR – Membro British Association Dyslexia) per i trattamenti abilitativi per la disprassia e la dislessia.</span></li>
+            </ul>
+          ) : (
+            <ul class="space-y-3 text-ink">
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Master (Mhs) in Clinical Neuropsychology at Istituto Spazio Iris in Milan, with professional internship at the Neuropsychology / Cognitive Assessment clinic of the "Le Terrazze" Rehabilitation Centre in Cunardo.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Professional Certificate in Clinical Psychopathology at Centro Universitario Internazionale in Arezzo.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Master in Professional Coaching at Centro Universitario Internazionale in Arezzo.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Training as Hypnologist at Accademia di Psicotecnica in Milan and in Clinical Hypnosis at Centro di Medicina Psicosomatica in Milan.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Certification as EFT/TFT Tapping Master Practitioner at “The Priority Academy”.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Certification as Cognitive Motor Trainer at Istituto ITARD (School of Clinical Pedagogy and MIUR-accredited body – Member of the British Dyslexia Association) for rehabilitative treatments of dyspraxia and dyslexia.</span></li>
+            </ul>
+          )}
+        </article>
+
+        <!-- Attività Consulenziale, Formazione, Pubblicazioni e Riconoscimenti -->
+        <article class="card bg-white p-6 sm:p-8">
+          <div class="mb-5 flex items-center gap-3">
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-sage-100 text-navy-800" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+              </svg>
+            </span>
+            <h3 class="!text-xl">
+              {isIt
+                ? 'Attività Consulenziale, Formazione, Pubblicazioni e Riconoscimenti'
+                : 'Consulting, Training, Publications and Awards'}
+            </h3>
+          </div>
+          {isIt ? (
+            <ul class="space-y-3 text-ink">
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Consulente senior e assessor nel settore dell’analisi, dello sviluppo delle competenze, dei talenti e della gestione dello sviluppo delle carriere professionali.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Consulente, docente e formatore per le attività didattiche e di coaching per le quali collabora attivamente con fondazioni, imprese, associazioni nazionali e internazionali.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Autore del libro <em>“IL META PROFESSIONISTA - alla ricerca delle correnti ascensionali”</em>, meta-trattato psicologico multidisciplinare di crescita personale dedicato a tutti i professionisti.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Autore di diversi progetti formativi, culturali e seminari intensivi, in Italia e all’estero, dedicati all’empowerment professionale e alla crescita personale.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-accent" aria-hidden="true"></span><span>Nominato e insignito direttamente dall’artista internazionale Massinissa Askeur del <strong>Premio Ceresio per la Cultura 2024</strong> per le sue attività di divulgazione e ricerca.</span></li>
+            </ul>
+          ) : (
+            <ul class="space-y-3 text-ink">
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Senior consultant and assessor in competency analysis, talent development and professional career management.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Consultant, lecturer and trainer for teaching and coaching activities, actively collaborating with foundations, companies, and national and international associations.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Author of the book <em>“IL META PROFESSIONISTA - alla ricerca delle correnti ascensionali”</em>, a multidisciplinary psychological meta-treatise on personal growth dedicated to all professionals.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-800" aria-hidden="true"></span><span>Author of several educational and cultural projects and intensive seminars, in Italy and abroad, dedicated to professional empowerment and personal growth.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-accent" aria-hidden="true"></span><span>Nominated and awarded directly by international artist Massinissa Askeur with the <strong>Premio Ceresio per la Cultura 2024</strong> for his outreach and research activities.</span></li>
+            </ul>
+          )}
+        </article>
+      </div>
+
+      <div class="mt-10 flex justify-start">
+        <a
+          class="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-white px-5 py-2.5 text-sm font-semibold text-navy-900 no-underline transition-colors hover:border-navy-800 hover:bg-sage-100"
+          href={l('/chi-sono')}
+        >
+          <span aria-hidden="true">←</span>
+          <span>{cv.backToAbout}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

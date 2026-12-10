@@ -349,7 +349,7 @@ const clientT = { locale, dateLocale: bcp47[locale], booking: b, validation: t.v
       const contacts = make('ul', '', 'space-y-1');
       const add = (label: string, a: HTMLAnchorElement) => { const li = make('li', `${label}: `); li.append(a); contacts.append(li); };
       add(B.mailEmail, makeLink(`mailto:${site.contact.email}`, site.contact.email));
-      add(B.pecLabel, makeLink(`mailto:${site.contact.pec}`, site.contact.pec));
+      // add(B.pecLabel, makeLink(`mailto:${site.contact.pec}`, site.contact.pec));
       add(B.phoneLabel, makeLink(`tel:${site.contact.phoneRaw}`, site.contact.phone));
       body.append(actions, contacts);
     }

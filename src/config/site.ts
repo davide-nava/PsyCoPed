@@ -89,7 +89,6 @@ const professionalText: Record<Locale, Record<ProfessionalId, LocalizedFields>> 
       specializations: ['Neuropsicologia', 'Pedagogia', 'Ipnosi', 'Professional Coaching'],
       bio: [
         'Psicologo Clinico (OPL n. 24451), specializzato in Neuropsicologia, Pedagogia, Ipnosi e Professional Coaching.',
-        'È in possesso dell’abilitazione all’insegnamento nella scuola secondaria per Psicologia, Pedagogia e Scienze Umane e collabora a livello editoriale con la testata svizzera TXT-RSI.',
         'Nella pratica clinica unisce valutazione neuropsicologica, lavoro psicopedagogico e strumenti di ipnosi e coaching, adattando il percorso alla persona e ai suoi obiettivi.',
       ],
     },

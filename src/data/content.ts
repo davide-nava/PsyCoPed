@@ -15,16 +15,10 @@ export interface ContentItem {
 // VERIFY: complete from the legacy "Pubblicazioni & Progetti" pages.
 const publicationsText: Record<Locale, ContentItem[]> = {
   it: [
-    {
-      title: 'Collaborazione editoriale con TXT-RSI (Svizzera)',
-      description: 'Contributi editoriali di carattere psicologico e pedagogico.',
-    },
+
   ],
   en: [
-    {
-      title: 'Editorial collaboration with TXT-RSI (Switzerland)',
-      description: 'Editorial contributions on psychological and pedagogical topics.',
-    },
+
   ],
 };
 export const getPublications = (locale: Locale): ContentItem[] => publicationsText[locale];
