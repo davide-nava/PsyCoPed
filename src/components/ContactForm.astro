@@ -76,7 +76,7 @@ const clientT = { locale, validation: t.validation, form: f };
   <div class="field">
     <label class="flex items-start gap-3 !font-normal">
       <input type="checkbox" name="consent" class="mt-1.5 h-5 w-5" required aria-describedby="c-consent-err" />
-      <span>{f.consentBefore}<a href={l('/privacy')} target="_blank">{f.consentLink}</a> {f.consentAfter} <span aria-hidden="true">*</span></span>
+      <span>{f.consentBefore}<a href={l('/privacy')} target="_blank" rel="noopener noreferrer">{f.consentLink}</a> {f.consentAfter} <span aria-hidden="true">*</span></span>
     </label>
     <p id="c-consent-err" class="field-error" hidden></p>
   </div>
@@ -92,6 +92,14 @@ const clientT = { locale, validation: t.validation, form: f };
 <script>
   import { validateContact, type ContactPayload } from '../lib/validation';
   import { submitToEndpoint, mailtoHref, type SubmitResult } from '../lib/submit';
+  import {
+    appendContactLink,
+    applyFieldErrors,
+    clearFormErrors,
+    createCopyButton,
+    makeEl,
+    makeLink,
+  } from '../lib/dom';
   import { site } from '../config/site';
   import type { Dict } from '../i18n/it';
 
@@ -100,9 +108,6 @@ const clientT = { locale, validation: t.validation, form: f };
   const status = document.getElementById('contact-status') as HTMLElement;
   const T: { locale: string; validation: Dict['validation']; form: Dict['contactForm'] } = JSON.parse(form.dataset.t!);
   const idFor: Record<string, string> = { name: 'c-name', email: 'c-email', phone: 'c-phone', subject: 'c-subject', message: 'c-message', consent: 'c-consent', channel: 'c-channel' };
-
-  /** Escape text before it is placed in an innerHTML template. */
-  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
   const read = (): ContactPayload => {
     const d = new FormData(form);
@@ -115,17 +120,19 @@ const clientT = { locale, validation: t.validation, form: f };
   };
 
   function showErrors(errors: Record<string, string | undefined>) {
-    form.querySelectorAll<HTMLElement>('.field-error').forEach((el) => { el.hidden = true; el.textContent = ''; });
-    form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
-    const keys = Object.keys(errors).filter((k) => errors[k]);
+    clearFormErrors(form);
+    const keys = applyFieldErrors(form, errors, idFor);
     if (!keys.length) { summary.hidden = true; return false; }
+    summary.replaceChildren();
+    summary.append(makeEl('p', T.form.fixFields, 'font-semibold'));
+    const list = makeEl('ul', '', 'mt-1 list-disc pl-5');
     for (const k of keys) {
-      const err = document.getElementById(`${idFor[k]}-err`);
-      if (err) { err.textContent = errors[k]!; err.hidden = false; }
-      form.querySelector(`[name="${k}"]`)?.setAttribute('aria-invalid', 'true');
+      const targetId = idFor[k] === 'c-consent' || idFor[k] === 'c-channel' ? `${idFor[k]}-err` : idFor[k];
+      const li = makeEl('li');
+      li.append(makeLink(`#${targetId}`, errors[k]!, 'text-alert'));
+      list.append(li);
     }
-    summary.innerHTML = `<p class="font-semibold">${esc(T.form.fixFields)}</p><ul class="mt-1 list-disc pl-5">${keys
-      .map((k) => `<li><a class="text-alert" href="#${idFor[k] === 'c-consent' || idFor[k] === 'c-channel' ? idFor[k] + '-err' : idFor[k]}">${esc(errors[k]!)}</a></li>`).join('')}</ul>`;
+    summary.append(list);
     summary.hidden = false;
     summary.focus();
     return true;
@@ -148,48 +155,22 @@ const clientT = { locale, validation: t.validation, form: f };
     const title = result.reason === 'no-endpoint' ? T.form.noEndpointTitle : result.reason === 'timeout' ? T.form.timeoutTitle : T.form.failTitle;
     const intro = result.reason === 'no-endpoint' ? T.form.noEndpointText : T.form.failBefore;
     status.replaceChildren();
-    const make = <K extends keyof HTMLElementTagNameMap>(tag: K, text = '', className = '') => {
-      const el = document.createElement(tag);
-      el.textContent = text;
-      if (className) el.className = className;
-      return el;
-    };
-    const link = (href: string, text: string) => {
-      const a = make('a', text);
-      a.href = href;
-      return a;
-    };
-    const pre = make('pre', summary, 'mt-3 max-h-48 overflow-auto whitespace-pre-wrap rounded-lg bg-white p-3 text-sm');
-    const copy = make('button', T.form.copySummary, 'btn btn-secondary');
-    copy.type = 'button';
-    const copied = make('span', '', 'ml-3 text-sm');
-    copied.setAttribute('role', 'status');
-    copy.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(summary);
-        copied.textContent = T.form.copied;
-      } catch {
-        const range = document.createRange();
-        range.selectNodeContents(pre);
-        getSelection()?.removeAllRanges();
-        getSelection()?.addRange(range);
-      }
+    const pre = makeEl('pre', summary, 'mt-3 max-h-48 overflow-auto whitespace-pre-wrap rounded-lg bg-white p-3 text-sm');
+    const { button: copy, status: copied } = createCopyButton(T.form.copySummary, T.form.copied, summary, 'ml-3 text-sm', () => {
+      const range = document.createRange();
+      range.selectNodeContents(pre);
+      getSelection()?.removeAllRanges();
+      getSelection()?.addRange(range);
     });
-    const mail = link(mailtoHref(site.contact.email, `${T.form.mailSubject} ${payload.subject}`, summary), T.form.sendByEmail);
-    mail.className = 'btn btn-primary';
-    const contacts = make('ul', '', 'mt-4 space-y-1');
-    const li = (label: string, a: HTMLAnchorElement) => {
-      const item = make('li', `${label}: `);
-      item.append(a);
-      contacts.append(item);
-    };
-    li('Email', link(`mailto:${site.contact.email}`, site.contact.email));
-    li(T.form.pecLabel, link(`mailto:${site.contact.pec}`, site.contact.pec));
-    li(T.form.mailPhone, link(`tel:${site.contact.phoneRaw}`, site.contact.phone));
-    li(T.form.messagingLabel, link(`https://wa.me/${site.contact.phoneRaw.replace('+', '')}`, site.contact.phone));
-    const actions = make('div', '', 'mt-4 flex flex-wrap items-center');
+    const mail = makeLink(mailtoHref(site.contact.email, `${T.form.mailSubject} ${payload.subject}`, summary), T.form.sendByEmail, 'btn btn-primary');
+    const contacts = makeEl('ul', '', 'mt-4 space-y-1');
+    appendContactLink(contacts, 'Email', makeLink(`mailto:${site.contact.email}`, site.contact.email));
+    appendContactLink(contacts, T.form.pecLabel, makeLink(`mailto:${site.contact.pec}`, site.contact.pec));
+    appendContactLink(contacts, T.form.mailPhone, makeLink(`tel:${site.contact.phoneRaw}`, site.contact.phone));
+    appendContactLink(contacts, T.form.messagingLabel, makeLink(`https://wa.me/${site.contact.phoneRaw.replace('+', '')}`, site.contact.phone));
+    const actions = makeEl('div', '', 'mt-4 flex flex-wrap items-center');
     actions.append(mail, copy, copied);
-    status.append(make('p', title, 'font-semibold'), make('p', intro), make('p', T.form.summaryTitle, 'mt-3 font-semibold'), pre, actions, contacts);
+    status.append(makeEl('p', title, 'font-semibold'), makeEl('p', intro), makeEl('p', T.form.summaryTitle, 'mt-3 font-semibold'), pre, actions, contacts);
   }
 
   form.addEventListener('submit', async (e) => {

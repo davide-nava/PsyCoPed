@@ -12,6 +12,17 @@ const services = bookingServices.map((s) => ({ id: s.id as string, minutes: s.mi
 
 // Strings and settings needed by the client-side script (the agenda itself is bundled with the script).
 const clientT = { locale, dateLocale: bcp47[locale], booking: b, validation: t.validation };
+const radioCardClass =
+  'flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border border-line p-4 has-[:checked]:border-teal-600 has-[:checked]:bg-sage-100';
+const formatOptions = [
+  { value: 'studio', title: b.inStudio, hint: `${site.address.street}, ${site.address.city} (${site.address.province})` },
+  { value: 'online', title: b.online, hint: b.onlineHint },
+];
+const contactFields = [
+  { id: 'b-name', name: 'name', type: 'text', label: b.name, auto: 'name', span: '' },
+  { id: 'b-email', name: 'email', type: 'email', label: b.email, auto: 'email', span: '' },
+  { id: 'b-phone', name: 'phone', type: 'tel', label: b.phone, auto: 'tel', span: 'sm:col-span-2' },
+] as const;
 ---
 
 <div id="booking" class="card !p-0 overflow-hidden"
@@ -39,7 +50,7 @@ const clientT = { locale, dateLocale: bcp47[locale], booking: b, validation: t.v
       <fieldset class="mt-5 grid gap-3">
         <legend class="sr-only">{b.legendService}</legend>
         {services.map((s) => (
-          <label class="flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border border-line p-4 has-[:checked]:border-teal-600 has-[:checked]:bg-sage-100">
+          <label class={radioCardClass}>
             <input type="radio" name="service" value={s.id} class="h-5 w-5" checked={s.id === presetService} />
             <span>{s.label} <span class="text-sm text-slate-600">· {b.about} {s.minutes} {b.min}</span></span>
           </label>
@@ -51,14 +62,12 @@ const clientT = { locale, dateLocale: bcp47[locale], booking: b, validation: t.v
       <h2 id="bk-h2" class="!text-2xl" tabindex="-1">{b.h2}</h2>
       <fieldset class="mt-5 grid gap-3 sm:grid-cols-2">
         <legend class="sr-only">{b.legendFormat}</legend>
-        <label class="flex min-h-14 cursor-pointer items-start gap-3 rounded-xl border border-line p-4 has-[:checked]:border-teal-600 has-[:checked]:bg-sage-100">
-          <input type="radio" name="format" value="studio" class="mt-1 h-5 w-5" />
-          <span><strong>{b.inStudio}</strong><br /><span class="text-sm text-slate-600">{site.address.street}, {site.address.city} ({site.address.province})</span></span>
-        </label>
-        <label class="flex min-h-14 cursor-pointer items-start gap-3 rounded-xl border border-line p-4 has-[:checked]:border-teal-600 has-[:checked]:bg-sage-100">
-          <input type="radio" name="format" value="online" class="mt-1 h-5 w-5" />
-          <span><strong>{b.online}</strong><br /><span class="text-sm text-slate-600">{b.onlineHint}</span></span>
-        </label>
+        {formatOptions.map((opt) => (
+          <label class:list={[radioCardClass, '!items-start']}>
+            <input type="radio" name="format" value={opt.value} class="mt-1 h-5 w-5" />
+            <span><strong>{opt.title}</strong><br /><span class="text-sm text-slate-600">{opt.hint}</span></span>
+          </label>
+        ))}
       </fieldset>
     </section>
 
@@ -66,12 +75,12 @@ const clientT = { locale, dateLocale: bcp47[locale], booking: b, validation: t.v
       <h2 id="bk-h3" class="!text-2xl" tabindex="-1">{b.h3}</h2>
       <fieldset class="mt-5 grid gap-3">
         <legend class="sr-only">{b.legendPro}</legend>
-        <label class="flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border border-line p-4 has-[:checked]:border-teal-600 has-[:checked]:bg-sage-100">
+        <label class={radioCardClass}>
           <input type="radio" name="professional" value="any" class="h-5 w-5" checked />
           <span><strong>{b.firstAvailable}</strong></span>
         </label>
         {Object.values(professionals).map((p) => (
-          <label class="flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border border-line p-4 has-[:checked]:border-teal-600 has-[:checked]:bg-sage-100">
+          <label class={radioCardClass}>
             <input type="radio" name="professional" value={p.id} class="h-5 w-5" />
             <span><strong>{p.name}</strong><br /><span class="text-sm text-slate-600">{p.title}</span></span>
           </label>
@@ -107,9 +116,13 @@ const clientT = { locale, dateLocale: bcp47[locale], booking: b, validation: t.v
       <p class="mt-4 rounded-xl border-2 border-amber-400 bg-amber-50 p-4 text-amber-950" role="note"><strong>{b.sensitiveWarning}</strong></p>
       <p class="mt-3 rounded-xl border border-alert bg-alert-bg p-4 text-ink" role="note"><strong class="text-alert">{b.emergencyTitle}.</strong> {b.emergencyText} <a class="font-semibold text-alert" href="tel:112">{t.common.callEmergency}</a>.</p>
       <div class="mt-5 grid gap-5 sm:grid-cols-2">
-        <div class="field"><label for="b-name">{b.name}</label><input id="b-name" name="name" class="input" autocomplete="name" required /><p id="b-name-err" class="field-error" hidden></p></div>
-        <div class="field"><label for="b-email">{b.email}</label><input id="b-email" name="email" type="email" class="input" autocomplete="email" required /><p id="b-email-err" class="field-error" hidden></p></div>
-        <div class="field sm:col-span-2"><label for="b-phone">{b.phone}</label><input id="b-phone" name="phone" type="tel" class="input" autocomplete="tel" required /><p id="b-phone-err" class="field-error" hidden></p></div>
+        {contactFields.map((fld) => (
+          <div class:list={['field', fld.span]}>
+            <label for={fld.id}>{fld.label}</label>
+            <input id={fld.id} name={fld.name} type={fld.type} class="input" autocomplete={fld.auto} required />
+            <p id={`${fld.id}-err`} class="field-error" hidden></p>
+          </div>
+        ))}
       </div>
       <div class="field mt-5">
         <label for="b-note">{b.note}</label>
@@ -123,7 +136,7 @@ const clientT = { locale, dateLocale: bcp47[locale], booking: b, validation: t.v
           <span>{b.policyText}</span></label>
         <p id="b-policy-err" class="field-error" hidden></p>
         <label class="flex items-start gap-3"><input type="checkbox" name="consent" class="mt-1.5 h-5 w-5" />
-          <span>{b.consentBefore}<a href={l('/privacy')} target="_blank">{b.consentLink}</a> {b.consentAfter}</span></label>
+          <span>{b.consentBefore}<a href={l('/privacy')} target="_blank" rel="noopener noreferrer">{b.consentLink}</a> {b.consentAfter}</span></label>
         <p id="b-consent-err" class="field-error" hidden></p>
       </div>
     </section>
@@ -146,6 +159,14 @@ const clientT = { locale, dateLocale: bcp47[locale], booking: b, validation: t.v
 <script>
   import { validateBooking, type BookingPayload } from '../lib/validation';
   import { submitToEndpoint, mailtoHref } from '../lib/submit';
+  import {
+    appendContactLink,
+    applyFieldErrors,
+    clearFormErrors,
+    createCopyButton,
+    makeEl,
+    makeLink,
+  } from '../lib/dom';
   import { site } from '../config/site';
   import { downloadBookingIcs } from '../utils/ics';
   import {
@@ -205,7 +226,7 @@ const clientT = { locale, dateLocale: bcp47[locale], booking: b, validation: t.v
     const first = (new Date(y, m, 1).getDay() + 6) % 7; // Monday first
     const days = new Date(y, m + 1, 0).getDate();
     const grid = $('cal-grid');
-    grid.innerHTML = '';
+    grid.replaceChildren();
     for (let i = 0; i < first; i++) grid.append(document.createElement('span'));
     for (let d = 1; d <= days; d++) {
       const date = iso(y, m, d);
@@ -225,7 +246,7 @@ const clientT = { locale, dateLocale: bcp47[locale], booking: b, validation: t.v
 
   function renderSlots() {
     const box = $('slots');
-    box.innerHTML = '';
+    box.replaceChildren();
     if (!state.date) { $('slots-title').textContent = B.pickDayFirst; return; }
     $('slots-title').textContent = `${B.slotsFor} ${fmtDate(state.date)}`;
     const slots = slotsFor(state.date);
@@ -312,49 +333,28 @@ const clientT = { locale, dateLocale: bcp47[locale], booking: b, validation: t.v
     ].filter((line, i, all) => line || all[i - 1] !== '').join('\n');
   }
 
-  const make = <K extends keyof HTMLElementTagNameMap>(tag: K, text = '', className = '') => {
-    const node = document.createElement(tag);
-    node.textContent = text;
-    if (className) node.className = className;
-    return node;
-  };
-  const makeLink = (href: string, text: string, className = '') => {
-    const a = make('a', text, className);
-    a.href = href;
-    return a;
-  };
-
   function showDone(payload: BookingPayload, sent: { ok: boolean; reason?: string }) {
     const body = $('done-body');
     body.replaceChildren();
     const text = requestText(payload);
-    body.append(make('p', summaryText(), 'rounded-xl bg-sage-100 p-4 font-medium'));
+    body.append(makeEl('p', summaryText(), 'rounded-xl bg-sage-100 p-4 font-medium'));
 
     if (sent.ok) {
-      body.append(make('p', `${B.thanks} ${payload.name}${B.received}`));
+      body.append(makeEl('p', `${B.thanks} ${payload.name}${B.received}`));
     } else {
       const message = sent.reason === 'no-endpoint' ? B.noEndpointText : sent.reason === 'timeout' ? B.timeoutText : B.failText;
-      body.append(make('p', message));
-      const actions = make('div', '', 'flex flex-wrap items-center gap-3');
+      body.append(makeEl('p', message));
+      const actions = makeEl('div', '', 'flex flex-wrap items-center gap-3');
       const mail = makeLink(mailtoHref(site.contact.email, B.mailSubject, text), B.sendByEmail, 'btn btn-primary');
-      const copy = make('button', B.copySummary, 'btn btn-secondary');
-      copy.type = 'button';
-      const copied = make('span', '', 'text-sm');
-      copied.setAttribute('role', 'status');
-      copy.addEventListener('click', async () => {
-        try { await navigator.clipboard.writeText(text); copied.textContent = B.copied; }
-        catch { copied.textContent = ''; }
-      });
+      const { button: copy, status: copied } = createCopyButton(B.copySummary, B.copied, text, 'text-sm');
       actions.append(mail, copy, copied);
-      const contacts = make('ul', '', 'space-y-1');
-      const add = (label: string, a: HTMLAnchorElement) => { const li = make('li', `${label}: `); li.append(a); contacts.append(li); };
-      add(B.mailEmail, makeLink(`mailto:${site.contact.email}`, site.contact.email));
-      // add(B.pecLabel, makeLink(`mailto:${site.contact.pec}`, site.contact.pec));
-      add(B.phoneLabel, makeLink(`tel:${site.contact.phoneRaw}`, site.contact.phone));
+      const contacts = makeEl('ul', '', 'space-y-1');
+      appendContactLink(contacts, B.mailEmail, makeLink(`mailto:${site.contact.email}`, site.contact.email));
+      appendContactLink(contacts, B.phoneLabel, makeLink(`tel:${site.contact.phoneRaw}`, site.contact.phone));
       body.append(actions, contacts);
     }
 
-    const ics = make('button', B.downloadIcs, 'btn btn-secondary');
+    const ics = makeEl('button', B.downloadIcs, 'btn btn-secondary');
     ics.type = 'button';
     ics.addEventListener('click', () => downloadBookingIcs({
       date: payload.date,
@@ -366,7 +366,7 @@ const clientT = { locale, dateLocale: bcp47[locale], booking: b, validation: t.v
       location: sessionLocations[payload.format][T.locale],
       labels: { summary: B.icsSummary, pendingNotice: B.icsPending, service: B.icsService, professional: B.icsProfessional, format: B.icsFormat },
     }));
-    body.append(ics, make('p', B.icsHint, 'text-sm text-slate-600'));
+    body.append(ics, makeEl('p', B.icsHint, 'text-sm text-slate-600'));
     form.hidden = true; $('booking-done').hidden = false; $('booking-done').focus();
   }
 
@@ -381,15 +381,9 @@ const clientT = { locale, dateLocale: bcp47[locale], booking: b, validation: t.v
       website: String(d.get('website') || ''), locale: T.locale,
     };
     const errors = validateBooking(payload, T.validation);
-    form.querySelectorAll<HTMLElement>('.field-error').forEach((el) => { el.hidden = true; });
-    form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
-    const keys = Object.keys(errors) as (keyof typeof errors)[];
+    clearFormErrors(form);
+    const keys = applyFieldErrors(form, errors, errId);
     if (keys.length) {
-      for (const k of keys) {
-        const el = document.getElementById(`${errId[k]}-err`);
-        if (el) { el.textContent = errors[k]!; el.hidden = false; }
-        form.querySelector(`[name="${k}"]`)?.setAttribute('aria-invalid', 'true');
-      }
       showError(B.errFields);
       form.querySelector<HTMLElement>(`[name="${keys[0]}"]`)?.focus();
       return;

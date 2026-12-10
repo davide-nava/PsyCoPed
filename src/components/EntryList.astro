@@ -1,0 +1,31 @@
+---
+export interface EntryItem {
+  title: string;
+  description?: string;
+  url?: string;
+}
+
+interface Props {
+  items: readonly EntryItem[];
+  linkLabel: string;
+  newTabText: string;
+}
+
+const { items, linkLabel, newTabText } = Astro.props;
+---
+
+<ul class="space-y-5">
+  {items.map((item) => (
+    <li class="card">
+      <h2 class="!text-xl">{item.title}</h2>
+      {item.description && <p class="mt-2">{item.description}</p>}
+      {item.url && (
+        <p class="mt-2">
+          <a href={item.url} rel="noopener noreferrer" target="_blank">
+            {linkLabel}<span class="sr-only">{newTabText}</span>
+          </a>
+        </p>
+      )}
+    </li>
+  ))}
+</ul>

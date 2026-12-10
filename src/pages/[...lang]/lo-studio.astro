@@ -19,41 +19,49 @@ const s = t.studio;
 const crumbs = [{ name: s.crumb, href: l('/lo-studio') }];
 
 // Pre-optimize full-size WebP images for the lightbox modal
-const fullIngresso = await getImage({ src: imgIngresso, format: 'webp', width: 1400 });
-const fullSalaAttesa = await getImage({ src: imgSalaAttesa, format: 'webp', width: 1400 });
-const fullSalaVetro1 = await getImage({ src: imgSalaVetro1, format: 'webp', width: 1400 });
-const fullSalaVetro2 = await getImage({ src: imgSalaVetro2, format: 'webp', width: 1400 });
-const fullSalaLegno = await getImage({ src: imgSalaLegno, format: 'webp', width: 1400 });
-const fullAreaBambini = await getImage({ src: imgAreaBambini, format: 'webp', width: 1400 });
+const photoSpecs = [
+  { key: 'ingresso', src: imgIngresso },
+  { key: 'salaAttesa', src: imgSalaAttesa },
+  { key: 'salaVetro1', src: imgSalaVetro1 },
+  { key: 'salaVetro2', src: imgSalaVetro2 },
+  { key: 'salaLegno', src: imgSalaLegno },
+  { key: 'areaBambini', src: imgAreaBambini },
+] as const;
+
+const optimizedPhotos = Object.fromEntries(
+  await Promise.all(
+    photoSpecs.map(async ({ key, src }) => {
+      const full = await getImage({ src, format: 'webp', width: 1400 });
+      return [key, { src, fullSrc: full.src, alt: s.photos[key].alt, caption: s.photos[key].caption }];
+    }),
+  ),
+) as Record<(typeof photoSpecs)[number]['key'], { src: typeof imgIngresso; fullSrc: string; alt: string; caption: string }>;
 
 const groups = [
   {
     id: 'accoglienza',
     title: s.areas.welcomeTitle,
     description: s.areas.welcomeDesc,
-    items: [
-      { src: imgIngresso, fullSrc: fullIngresso.src, alt: s.photos.ingresso.alt, caption: s.photos.ingresso.caption },
-      { src: imgSalaAttesa, fullSrc: fullSalaAttesa.src, alt: s.photos.salaAttesa.alt, caption: s.photos.salaAttesa.caption },
-    ],
+    items: [optimizedPhotos.ingresso, optimizedPhotos.salaAttesa],
   },
   {
     id: 'colloquio',
     title: s.areas.clinicalTitle,
     description: s.areas.clinicalDesc,
-    items: [
-      { src: imgSalaVetro1, fullSrc: fullSalaVetro1.src, alt: s.photos.salaVetro1.alt, caption: s.photos.salaVetro1.caption },
-      { src: imgSalaVetro2, fullSrc: fullSalaVetro2.src, alt: s.photos.salaVetro2.alt, caption: s.photos.salaVetro2.caption },
-    ],
+    items: [optimizedPhotos.salaVetro1, optimizedPhotos.salaVetro2],
   },
   {
     id: 'evolutiva',
     title: s.areas.kidsTitle,
     description: s.areas.kidsDesc,
-    items: [
-      { src: imgSalaLegno, fullSrc: fullSalaLegno.src, alt: s.photos.salaLegno.alt, caption: s.photos.salaLegno.caption },
-      { src: imgAreaBambini, fullSrc: fullAreaBambini.src, alt: s.photos.areaBambini.alt, caption: s.photos.areaBambini.caption },
-    ],
+    items: [optimizedPhotos.salaLegno, optimizedPhotos.areaBambini],
   },
+];
+
+const lightboxControls = [
+  { id: 'lightbox-prev', label: s.prevImage, path: 'm15 18-6-6 6-6', cls: 'border border-line text-navy-900 hover:bg-sage-100' },
+  { id: 'lightbox-next', label: s.nextImage, path: 'm9 18 6-6-6-6', cls: 'border border-line text-navy-900 hover:bg-sage-100' },
+  { id: 'lightbox-close', label: s.closeLightbox, path: 'M18 6 6 18M6 6l12 12', cls: 'bg-navy-800 text-white hover:bg-navy-900' },
 ];
 ---
 
@@ -148,30 +156,16 @@ const groups = [
       <div class="flex items-center justify-between border-b border-line px-4 py-3 sm:px-6">
         <span class="text-sm font-semibold text-navy-900" id="lightbox-counter"></span>
         <div class="flex items-center gap-2">
-          <button
-            type="button"
-            id="lightbox-prev"
-            aria-label={s.prevImage}
-            class="grid h-10 w-10 place-items-center rounded-xl border border-line text-navy-900 transition hover:bg-sage-100"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
-          </button>
-          <button
-            type="button"
-            id="lightbox-next"
-            aria-label={s.nextImage}
-            class="grid h-10 w-10 place-items-center rounded-xl border border-line text-navy-900 transition hover:bg-sage-100"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
-          </button>
-          <button
-            type="button"
-            id="lightbox-close"
-            aria-label={s.closeLightbox}
-            class="grid h-10 w-10 place-items-center rounded-xl bg-navy-800 text-white transition hover:bg-navy-900"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
-          </button>
+          {lightboxControls.map((ctrl) => (
+            <button
+              type="button"
+              id={ctrl.id}
+              aria-label={ctrl.label}
+              class:list={['grid h-10 w-10 place-items-center rounded-xl transition', ctrl.cls]}
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={ctrl.path} /></svg>
+            </button>
+          ))}
         </div>
       </div>
       <div class="flex max-h-[72vh] items-center justify-center bg-ink/95 p-2 sm:p-4">
