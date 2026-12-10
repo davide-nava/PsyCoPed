@@ -31,12 +31,12 @@ export const site = {
     fiscalCode: 'DA COMPLETARE',
   },
   /**
-   * Optional external endpoints (Formspree, Web3Forms, custom webhook) injected at build time.
-   * The site is fully static: when empty, forms fall back to mailto: and the contact card.
+   * External form endpoints (Web3Forms by default; override via PUBLIC_*_ENDPOINT env vars).
    */
+  web3formsAccessKey: '0aab8f83-521d-46cb-aa3b-e3e3a4f6fd2c',
   endpoints: {
-    contact: import.meta.env.PUBLIC_CONTACT_ENDPOINT || '',
-    booking: import.meta.env.PUBLIC_BOOKING_ENDPOINT || import.meta.env.PUBLIC_CONTACT_ENDPOINT || '',
+    contact: import.meta.env.PUBLIC_CONTACT_ENDPOINT || 'https://api.web3forms.com/submit',
+    booking: import.meta.env.PUBLIC_BOOKING_ENDPOINT || import.meta.env.PUBLIC_CONTACT_ENDPOINT || 'https://api.web3forms.com/submit',
     /** Optional JSON feed with already-booked slots, merged at runtime (see src/data/agenda.ts). */
     agendaFeed: import.meta.env.PUBLIC_AGENDA_FEED_URL || '',
   },

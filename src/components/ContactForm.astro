@@ -13,8 +13,10 @@ const channels = Object.entries(f.channels) as [string, string][];
 const clientT = { locale, validation: t.validation, form: f };
 ---
 
-<form id="contact-form" novalidate class="space-y-5" data-endpoint={site.endpoints.contact}
-  data-email={site.contact.email} data-t={JSON.stringify(clientT)}>
+<form id="contact-form" action={site.endpoints.contact} method="POST" novalidate class="space-y-5"
+  data-endpoint={site.endpoints.contact} data-email={site.contact.email} data-t={JSON.stringify(clientT)}>
+  <input type="hidden" name="access_key" value={site.web3formsAccessKey} />
+  <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off" aria-hidden="true" />
   <div id="contact-summary" role="alert" tabindex="-1" hidden class="rounded-xl border-2 border-alert bg-alert-bg p-4 text-alert"></div>
 
   <div class="grid gap-5 sm:grid-cols-2">
@@ -178,23 +180,35 @@ const clientT = { locale, validation: t.validation, form: f };
     status.hidden = true;
     const payload = read();
     if (showErrors(validateContact(payload, T.validation))) return;
-    if (payload.website) return; // honeypot filled: bot
+    const rawFormData = new FormData(form);
+    if (rawFormData.get('botcheck') !== null || payload.website) return; // honeypot filled: bot
     const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
-    btn.disabled = true; btn.textContent = T.form.sending;
+    btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
+    btn.textContent = T.form.sending;
+    const accessKey = String(rawFormData.get('access_key') || site.web3formsAccessKey);
     const { website: _honeypot, ...data } = payload;
-    const result = await submitToEndpoint(form.dataset.endpoint ?? '', data);
-    btn.disabled = false; btn.textContent = T.form.submit;
+    const result = await submitToEndpoint(form.dataset.endpoint || form.action, {
+      access_key: accessKey,
+      from_name: site.name,
+      ...data,
+    });
+    btn.disabled = false;
+    btn.removeAttribute('aria-busy');
+    btn.textContent = T.form.submit;
     status.hidden = false;
     if (result.ok) {
+      status.className = 'rounded-xl border border-teal-600 bg-sage-100 p-4';
       status.replaceChildren();
       const title = document.createElement('p');
-      title.className = 'font-semibold';
+      title.className = 'font-semibold text-navy-900';
       title.textContent = T.form.okTitle;
       const text = document.createElement('p');
       text.textContent = T.form.okText;
       status.append(title, text);
       form.reset();
     } else {
+      status.className = 'rounded-xl border-2 border-alert bg-alert-bg p-4 text-ink';
       renderFallback(payload, result);
     }
     status.focus();

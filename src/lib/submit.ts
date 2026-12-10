@@ -35,7 +35,14 @@ export async function submitToEndpoint(
       body = JSON.stringify(payload);
     }
     const res = await fetch(endpoint, { method: 'POST', headers, body, signal: controller.signal });
-    return res.ok ? { ok: true } : { ok: false, reason: 'rejected' };
+    if (!res.ok) return { ok: false, reason: 'rejected' };
+    try {
+      const json = await res.clone().json();
+      if (json && json.success === false) return { ok: false, reason: 'rejected' };
+    } catch {
+      // Non-JSON 2xx response is still treated as success.
+    }
+    return { ok: true };
   } catch (error) {
     return { ok: false, reason: (error as { name?: string })?.name === 'AbortError' ? 'timeout' : 'network' };
   } finally {
