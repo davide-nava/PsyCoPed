@@ -1,10 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import logoClean from '../assets/logo-psycoped-clean.png';
-import { site, getProfessionals, nav } from '../config/site';
+import { site, nav } from '../config/site';
 import { i18n } from '../i18n';
-const { locale, t, l } = i18n(Astro);
-const professionals = getProfessionals(locale);
+const { t, l } = i18n(Astro);
 const year = new Date().getFullYear();
 ---
 
@@ -24,11 +23,7 @@ const year = new Date().getFullYear();
     <div>
       <h2 class="!font-sans !text-base font-semibold uppercase tracking-widest !text-white">{t.footer.contacts}</h2>
       <ul class="mt-4 space-y-2 text-sage-200">
-        <li>{professionals.provini.name}: <a class="text-white" href={`tel:${professionals.provini.phoneRaw}`}>{professionals.provini.phone}</a></li>
-        <li>{professionals.coccia.name}: <a class="text-white" href={`tel:${professionals.coccia.phoneRaw}`}>{professionals.coccia.phone}</a></li>
         <li>{t.common.email}: <a class="text-white" href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>
-        <li>PEC: <a class="text-white" href={`mailto:${site.contact.pec}`}>{site.contact.pec}</a></li>
-        <li>{t.common.whatsappTelegram}: <a class="text-white" href={`https://wa.me/${site.contact.phoneRaw.replace('+', '')}`} rel="noopener noreferrer" target="_blank">{site.contact.phone}</a></li>
       </ul>
     </div>
     <div>

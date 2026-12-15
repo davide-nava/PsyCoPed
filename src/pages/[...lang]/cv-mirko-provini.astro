@@ -3,7 +3,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import LinkedInButton from '../../components/LinkedInButton.astro';
 import { getProfessionals } from '../../config/site';
-import { getCvSections } from '../../data/cv';
 import { personSchema } from '../../lib/schema';
 import { i18n, getLocaleStaticPaths } from '../../i18n';
 
@@ -13,7 +12,6 @@ const { locale, t, l } = i18n(Astro);
 const a = t.about;
 const cv = t.cv;
 const provini = getProfessionals(locale).provini;
-const sections = getCvSections(locale);
 const crumbs = [
   { name: a.crumb, href: l('/chi-sono') },
   { name: cv.crumb, href: l('/cv-mirko-provini') },
@@ -49,38 +47,41 @@ const backBtnClass =
 
       <h2 id="cv-mirko-heading" class="sr-only">{cv.headerTitle}</h2>
 
-      <div class="mt-8 grid gap-6 lg:grid-cols-2">
-        {sections.map((section) => (
-          <article class="card bg-white p-6 sm:p-8">
-            <div class="mb-5 flex items-center gap-3">
-              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-sage-100 text-navy-800" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  {section.iconPaths.map((d) => <path d={d} />)}
-                </svg>
-              </span>
-              <div>
-                <h3 class="!text-xl">{section.title}</h3>
-                {section.subtitle && <p class="text-sm text-ink-muted">{section.subtitle}</p>}
-              </div>
-            </div>
-            <ul class="space-y-3 text-ink">
-              {section.items.map((item) => (
-                <li class="flex gap-2.5">
-                  <span
-                    class:list={['mt-2 h-1.5 w-1.5 shrink-0 rounded-full', item.accent ? 'bg-amber-accent' : 'bg-navy-800']}
-                    aria-hidden="true"
-                  />
-                  <span>
-                    {item.prefix}
-                    {item.emphasis && (item.emphasisType === 'em' ? <em>{item.emphasis}</em> : <strong>{item.emphasis}</strong>)}
-                    {item.suffix}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </article>
-        ))}
-      </div>
+      <article class="card mt-8 bg-white p-6 sm:p-10">
+        <div class="prose-clinic max-w-none text-ink">
+          {locale === 'it' ? (
+            <>
+              <p>
+                Il Dr. Mirko Provini è Psicologo Clinico ed è regolarmente iscritto all’Albo dell’Ordine degli Psicologi della Regione Lombardia con il n. 24451. Ha ottenuto una laurea triennale in Scienze dei Fenomeni Sociali e dei Processi Organizzativi presso la facoltà di Sociologia, si è poi laureato come dottore magistrale in Pedagogia presso la facoltà di Scienze della Formazione con una tesi a carattere neuroscientifico dal titolo: “La neurobiologia della depressione”. Successivamente ha conseguito una laurea magistrale in Psicologia Clinica e della Riabilitazione, presso la facoltà di Psicologia con una tesi a carattere Neuropsicologico dal titolo: “Ipnosi: dalla neurofisiologia all’integrazione nella CBT (Cognitive Behaviour Therapy) nel trattamento depressivo MDD”. I titoli accademici sono stati conseguiti presso l’Università Cattolica del Sacro Cuore di Milano e l’Università Niccolò Cusano di Roma.
+              </p>
+              <p>
+                Si è inoltre specializzato in Neuropsicologia Clinica con un Master (Mhs) presso l'Istituto Spazio Iris di Milano e con un tirocinio professionale presso l'ambulatorio di Neuropsicologia/valutazione cognitiva del Centro di Riabilitazione "Le Terrazze" di Cunardo. È socio onorario della Società Psicologi in Area Neuropsicologica SPAN. Ha conseguito il “Professional Certificate in Psicopatologia Clinica” presso il Centro Universitario Internazionale di Arezzo e, sempre presso il medesimo centro, ha ottenuto anche un Master in Professional Coaching. È iscritto al Registro Nazionale per Coach Professionisti con il n. B-0363A - CPC. È consulente senior e assessor nel settore dell’analisi, dello sviluppo delle competenze, dei talenti e della gestione dello sviluppo delle carriere professionali.
+              </p>
+              <p>
+                Si è formato come ipnologo presso l’Accademia di Psicotecnica di Milano e in ipnosi clinica presso il Centro di Medicina Psicosomatica sempre a Milano. È certificato come EFT/TFT Tapping Master Practitioner presso “The Priority Academy” ed è accreditato come membro terapista presso la CTAA (Complementary Therapists Accredited Association, membership number: 10663169). È certificato anche come Cognitive Motor Trainer presso l’Istituto ITARD (Scuola di Pedagogia Clinica ed Ente accreditato MIUR – Membro British Association Dislexya) per i trattamenti abilitativi per la disprassia e la dislessia. È membro dell’UNPE Unione Pedagogisti.
+              </p>
+              <p>
+                È consulente, docente e formatore per le attività didattiche e di coaching per le quali collabora attivamente con fondazioni, imprese, associazioni nazionali e internazionali. Dal 2024 entra a far parte, in qualità di membro associato, della prestigiosa Parapsychological Association, organizzazione internazionale formata da scienziati, ricercatori e professori universitari che studiano scientificamente fenomeni paranormali (medianità, psicodinamica, psicocinesi, esperienze di pre-morte, ecc…). È autore del libro “IL META PROFESSIONISTA - alla ricerca delle correnti ascensionali”, meta-trattato psicologico multidisciplinare di crescita personale dedicato a tutti i professionisti. È autore di diversi progetti formativi, culturali e seminari intensivi, in Italia e all’estero, dedicati all’empowerment professionale e alla crescita personale. Per le sue attività di divulgazione e ricerca, è stato nominato e insignito direttamente dall’artista Internazionale Massinissa Askeur del premio Ceresio per la Cultura 2024.
+              </p>
+            </>
+          ) : (
+            <>
+              <p>
+                Dr. Mirko Provini is a Clinical Psychologist regularly registered with the Order of Psychologists of the Lombardy Region (OPL), no. 24451. He earned a Bachelor’s degree in Social Phenomena and Organisational Processes from the Faculty of Sociology, and then graduated with a Master’s degree in Pedagogy from the Faculty of Education with a neuroscientific thesis entitled: “La neurobiologia della depressione”. He subsequently earned a Master’s degree in Clinical and Rehabilitation Psychology from the Faculty of Psychology with a neuropsychological thesis entitled: “Ipnosi: dalla neurofisiologia all’integrazione nella CBT (Cognitive Behaviour Therapy) nel trattamento depressivo MDD”. His academic degrees were obtained at Università Cattolica del Sacro Cuore in Milan and Università Niccolò Cusano in Rome.
+              </p>
+              <p>
+                He also specialised in Clinical Neuropsychology with a Master’s degree (Mhs) at Istituto Spazio Iris in Milan and a professional internship at the Neuropsychology / Cognitive Assessment clinic of the "Le Terrazze" Rehabilitation Centre in Cunardo. He is an honorary member of the Società Psicologi in Area Neuropsicologica (SPAN). He earned the “Professional Certificate in Psicopatologia Clinica” at the Centro Universitario Internazionale in Arezzo and, at the same centre, also obtained a Master’s in Professional Coaching. He is registered in the National Register for Professional Coaches, no. B-0363A - CPC. He is a senior consultant and assessor in the field of competency and talent analysis and development, as well as professional career development management.
+              </p>
+              <p>
+                He trained as a hypnologist at the Accademia di Psicotecnica in Milan and in clinical hypnosis at the Centro di Medicina Psicosomatica, also in Milan. He is certified as an EFT/TFT Tapping Master Practitioner by “The Priority Academy” and is accredited as a therapist member of CTAA (Complementary Therapists Accredited Association, membership number: 10663169). He is also certified as a Cognitive Motor Trainer at Istituto ITARD (School of Clinical Pedagogy and MIUR-accredited body – Member of the British Association Dyslexia) for habilitation treatments for dyspraxia and dyslexia. He is a member of UNPE (Unione Pedagogisti).
+              </p>
+              <p>
+                He works as a consultant, lecturer and trainer for teaching and coaching activities, actively collaborating with foundations, companies, and national and international associations. Since 2024 he has been an associate member of the prestigious Parapsychological Association, an international organisation made up of scientists, researchers and university professors who scientifically study paranormal phenomena (mediumship, psychodynamics, psychokinesis, near-death experiences, etc.). He is the author of the book “IL META PROFESSIONISTA - alla ricerca delle correnti ascensionali”, a multidisciplinary psychological meta-treatise on personal growth dedicated to all professionals. He is the author of several training and cultural projects and intensive seminars, in Italy and abroad, dedicated to professional empowerment and personal growth. For his outreach and research activities, he was nominated and awarded the Ceresio Prize for Culture 2024 directly by international artist Massinissa Askeur.
+              </p>
+            </>
+          )}
+        </div>
+      </article>
 
       <div class="mt-10 flex justify-start">
         <a class={backBtnClass} href={l('/chi-sono')}>

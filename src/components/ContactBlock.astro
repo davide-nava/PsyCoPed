@@ -1,8 +1,7 @@
 ---
-import { site, getProfessionals } from '../config/site';
+import { site } from '../config/site';
 import { i18n } from '../i18n';
 const { locale, t, l } = i18n(Astro);
-const professionals = getProfessionals(locale);
 ---
 
 <section class="section bg-white" aria-labelledby="contact-block-title">
@@ -12,10 +11,7 @@ const professionals = getProfessionals(locale);
       <h2 id="contact-block-title">{t.contactBlock.title}</h2>
       <address class="mt-5 space-y-2 not-italic">
         <p>{site.address.full[locale]}</p>
-        <p>{professionals.provini.name}: <a href={`tel:${professionals.provini.phoneRaw}`}>{professionals.provini.phone}</a></p>
-        <p>{professionals.coccia.name}: <a href={`tel:${professionals.coccia.phoneRaw}`}>{professionals.coccia.phone}</a></p>
         <p>{t.common.email}: <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
-        <p>PEC: <a href={`mailto:${site.contact.pec}`}>{site.contact.pec}</a></p>
       </address>
       <div class="mt-6 flex flex-wrap gap-3">
         <a class="btn btn-primary" href={l('/prenota')}>{t.common.bookSession}</a>

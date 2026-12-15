@@ -9,6 +9,7 @@ import { getServices } from '../../data/services';
 import { getFaqs } from '../../data/faq';
 import { faqSchema } from '../../lib/schema';
 import { i18n, getLocaleStaticPaths } from '../../i18n';
+import { publicAsset } from '../../utils/url';
 import studioSalaAttesa from '../../assets/studio/studio-sala-attesa.png';
 import studioSalaVetro1 from '../../assets/studio/studio-sala-vetro-1.png';
 import studioSalaLegno from '../../assets/studio/studio-sala-legno.png';
@@ -52,67 +53,23 @@ const previewGallery = [
           <a class="btn btn-secondary" href={l('/contatti')}>{t.common.requestInfo}</a>
         </div>
       </div>
-      <figure class="card relative overflow-hidden bg-white">
-        <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-navy-800 via-teal-600 to-amber-accent" aria-hidden="true"></div>
-        <blockquote class="font-serif text-2xl leading-snug text-navy-900">{h.quote}</blockquote>
-        <figcaption class="mt-4 font-semibold text-teal-700">{h.quoteAuthor}</figcaption>
-      </figure>
+      <div class="overflow-hidden rounded-2xl border border-line bg-white shadow-sm">
+        <img
+          src={publicAsset('/images/studiopsycoped-home.jpeg')}
+          alt={h.heroImageAlt}
+          class="h-full w-full object-cover"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
     </div>
 
-    <!-- Bottom double-arc separator into the trust bar -->
+    <!-- Bottom double-arc separator into the services section -->
     <div class="pointer-events-none w-full leading-none" aria-hidden="true">
       <svg class="block h-8 w-full md:h-12" viewBox="0 0 1440 48" preserveAspectRatio="none" fill="none">
-        <path d="M0 44C420 8 980 4 1440 32V48H0V44Z" fill="#FFFFFF" />
+        <path d="M0 44C420 8 980 4 1440 32V48H0V44Z" fill="#EBF3EE" />
         <path d="M0 36C440 2 990 -2 1440 24" stroke="#084C24" stroke-opacity="0.18" stroke-width="2" />
       </svg>
-    </div>
-  </section>
-
-  <section aria-label={h.trustLabel} class="border-b border-line bg-white">
-    <ul class="container-page grid gap-6 py-8 sm:grid-cols-2 lg:grid-cols-4">
-      {h.trust.map(([title, desc]) => (
-        <li><p class="font-semibold text-navy-900">{title}</p><p class="text-sm text-slate-600">{desc}</p></li>
-      ))}
-    </ul>
-  </section>
-
-  <section class="section">
-    <div class="container-page grid gap-10 md:grid-cols-2">
-      <div>
-        <p class="eyebrow">{h.therapyEyebrow}</p>
-        <h2>{h.therapyTitle}</h2>
-      </div>
-      <div class="prose-clinic">
-        {locale === 'it' ? (
-          <>
-            <p>La terapia non è una pillola magica né una soluzione istantanea. È un processo di cura che richiede <strong>tempo</strong> e la <strong>partecipazione attiva</strong> di entrambi: del paziente e del terapeuta.</p>
-            <p>Piccoli cambiamenti nei comportamenti autodistruttivi e il superamento del senso di inferiorità — tristezza, paura, dolore — possono portare a risultati che cambiano la vita.</p>
-          </>
-        ) : (
-          <>
-            <p>Therapy is not a magic pill or an instant solution. It is a healing process that takes <strong>time</strong> and the <strong>active participation</strong> of both: the patient and the therapist.</p>
-            <p>Small changes in self-destructive behaviours and overcoming the sense of inferiority — sadness, fear, pain — can lead to life-changing results.</p>
-          </>
-        )}
-        <p><a href={l('/come-funziona')}>{h.therapyDiscover}</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section bg-white" aria-labelledby="local-title">
-    <div class="container-page prose-clinic">
-      <h2 id="local-title">{h.localTitle}</h2>
-      {locale === 'it' ? (
-        <>
-          <p>Lo Studio PsyCoPed si trova in Via Provinciale 43 a Cremenaga (VA) e offre <a href={l('/servizi/consulenza-psicologica')}>consulenza psicologica</a>, <a href={l('/servizi/neuropsicologia')}>valutazione neuropsicologica</a>, <a href={l('/servizi/consulenza-pedagogica')}>consulenza pedagogica e DSA</a>, <a href={l('/servizi/ipnosi')}>ipnosi</a> e <a href={l('/servizi/professional-coaching')}>professional coaching</a>.</p>
-          <p>Gli incontri si svolgono in studio oppure in videoconsulenza, con il Dott. Mirko Provini e la Dott.ssa Valentina Coccia. <a href={l('/chi-sono')}>Conosci l’équipe</a>.</p>
-        </>
-      ) : (
-        <>
-          <p>Studio PsyCoPed is located at Via Provinciale 43 in Cremenaga (VA), Italy, and offers <a href={l('/servizi/consulenza-psicologica')}>psychological counselling</a>, <a href={l('/servizi/neuropsicologia')}>neuropsychological assessment</a>, <a href={l('/servizi/consulenza-pedagogica')}>pedagogical counselling and learning disorders</a>, <a href={l('/servizi/ipnosi')}>hypnosis</a> and <a href={l('/servizi/professional-coaching')}>professional coaching</a>.</p>
-          <p>Sessions take place in the studio or by video consultation, with Dr. Mirko Provini and Dr. Valentina Coccia. <a href={l('/chi-sono')}>Meet the team</a>.</p>
-        </>
-      )}
     </div>
   </section>
 
