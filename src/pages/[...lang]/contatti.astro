@@ -28,10 +28,7 @@ const crumbs = [{ name: c.crumb, href: l('/contatti') }];
           <h2 class="!text-2xl">{c.directTitle}</h2>
           <address class="mt-4 space-y-2 not-italic">
             <p>{site.address.full[locale]}</p>
-            <p>{professionals.provini.name}<br /><a href={`tel:${professionals.provini.phoneRaw}`}>{professionals.provini.phone}</a> {t.common.phoneAlsoMessaging}</p>
-            <p>{professionals.coccia.name}<br /><a href={`tel:${professionals.coccia.phoneRaw}`}>{professionals.coccia.phone}</a></p>
             <p>{t.common.email}: <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
-            <p>PEC: <a href={`mailto:${site.contact.pec}`}>{site.contact.pec}</a></p>
           </address>
           <p class="mt-4"><a href={site.address.mapsUrl} target="_blank" rel="noopener noreferrer">{t.common.openMaps}<span class="sr-only">{t.common.newTabShort}</span></a></p>
         </div>
