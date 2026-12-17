@@ -16,6 +16,11 @@ const { locale, t, l } = i18n(Astro);
 const a = t.about;
 const professionals = getProfessionals(locale);
 const crumbs = [{ name: a.crumb, href: l('/chi-sono') }];
+const teamPhotos = {
+  provini: mirkoPhoto,
+  coccia: valentinaPhoto,
+  sola: angelicaPhoto,
+};
 ---
 
 <BaseLayout
@@ -30,10 +35,10 @@ const crumbs = [{ name: a.crumb, href: l('/chi-sono') }];
     <div class="container-page grid gap-8 md:grid-cols-2 lg:grid-cols-3">
       {Object.values(professionals).map((p) => (
         <article id={p.id} class="card flex flex-col" aria-labelledby={`${p.id}-name`}>
-          {(p.id === 'provini' || p.id === 'sola') && (
+          {teamPhotos[p.id] && (
             <div class="mb-6 overflow-hidden rounded-xl border border-line bg-sage-100">
               <Image
-                src={p.id === 'provini' ? mirkoPhoto : angelicaPhoto}
+                src={teamPhotos[p.id]}
                 alt={`${p.name} - ${p.title}`}
                 format="webp"
                 widths={[360, 540, 720, 900]}
