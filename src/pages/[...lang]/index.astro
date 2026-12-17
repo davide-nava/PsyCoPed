@@ -9,7 +9,7 @@ import { getServices } from '../../data/services';
 import { getFaqs } from '../../data/faq';
 import { faqSchema } from '../../lib/schema';
 import { i18n, getLocaleStaticPaths } from '../../i18n';
-import { publicAsset } from '../../utils/url';
+import sfondoPhoto from '../../assets/sfondo.jpeg';
 import studioSalaAttesa from '../../assets/studio/studio-sala-attesa.png';
 import studioSalaVetro1 from '../../assets/studio/studio-sala-vetro-1.png';
 import studioSalaLegno from '../../assets/studio/studio-sala-legno.png';
@@ -54,9 +54,12 @@ const previewGallery = [
         </div>
       </div>
       <div class="overflow-hidden rounded-2xl border border-line bg-white shadow-sm">
-        <img
-          src={publicAsset('/images/studiopsycoped-home.jpeg')}
+        <Image
+          src={sfondoPhoto}
           alt={h.heroImageAlt}
+          format="webp"
+          widths={[540, 900]}
+          sizes="(max-width: 768px) 100vw, 540px"
           class="h-full w-full object-cover"
           loading="eager"
           decoding="async"
