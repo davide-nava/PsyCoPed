@@ -93,7 +93,7 @@ const professionalBase = {
 const professionalText: Record<Locale, Record<ProfessionalId, LocalizedFields>> = {
   it: {
     provini: {
-      name: 'Dott. Mirko Provini',
+      name: 'Dr Mirko Provini',
       title: 'Psicologo Clinico',
       registration: 'Iscritto all’Ordine degli Psicologi della Lombardia (OPL), n. 24451',
       specializations: ['Neuropsicologia', 'Pedagogia', 'Ipnosi', 'Professional Coaching'],
@@ -103,7 +103,7 @@ const professionalText: Record<Locale, Record<ProfessionalId, LocalizedFields>> 
       ],
     },
     coccia: {
-      name: 'Dott.ssa Valentina Coccia',
+      name: 'Dr.ssa Valentina Coccia',
       title: 'Psicologo Clinico e Pedagogista Clinico',
       specializations: ['Psicologia Clinica', 'Pedagogia Clinica'],
       bio: [
@@ -123,7 +123,7 @@ const professionalText: Record<Locale, Record<ProfessionalId, LocalizedFields>> 
   },
   en: {
     provini: {
-      name: 'Dr. Mirko Provini',
+      name: 'Dr Mirko Provini',
       title: 'Clinical Psychologist',
       registration: 'Registered with the Lombardy Order of Psychologists (OPL), no. 24451',
       specializations: ['Neuropsychology', 'Pedagogy', 'Hypnosis', 'Professional Coaching'],
@@ -134,7 +134,7 @@ const professionalText: Record<Locale, Record<ProfessionalId, LocalizedFields>> 
       ],
     },
     coccia: {
-      name: 'Dr. Valentina Coccia',
+      name: 'Dr.ssa Valentina Coccia',
       title: 'Clinical Psychologist and Clinical Pedagogist',
       specializations: ['Clinical Psychology', 'Clinical Pedagogy'],
       bio: [
@@ -143,7 +143,7 @@ const professionalText: Record<Locale, Record<ProfessionalId, LocalizedFields>> 
       ],
     },
     sola: {
-      name: 'Dr. Angelica Sola',
+      name: 'Dr.ssa Angelica Sola',
       title: 'Clinical Psychologist',
       specializations: ['Clinical Psychology', 'Neuropsychology', 'Child Development & Learning'],
       bio: [

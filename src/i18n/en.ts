@@ -59,7 +59,7 @@ export const en: Dict = {
     explore: 'Explore',
     emergencyLabel: 'Emergencies:',
     emergencyBefore: 'this website is not an emergency service. In case of immediate danger call',
-    credits: 'Dr. Mirko Provini — Clinical Psychologist, OPL no. 24451.',
+    credits: 'Dr Mirko Provini — Clinical Psychologist, OPL no. 24451.',
     privacy: 'Privacy Policy',
     cookies: 'Cookie Policy',
     legal: 'Legal notice',
@@ -266,9 +266,9 @@ export const en: Dict = {
     faqAll: 'All FAQs →',
   },
   about: {
-    title: 'About us: Dr. Provini, Dr. Coccia and Dr. Sola',
+    title: 'About us: Dr Provini, Dr Coccia and Dr Sola',
     description:
-      'Meet Dr. Mirko Provini (Clinical Psychologist, OPL no. 24451), Dr. Valentina Coccia (Clinical Psychologist and Clinical Pedagogist) and Dr. Angelica Sola (Clinical Psychologist): approach and ethics.',
+      'Meet Dr Mirko Provini (Clinical Psychologist, OPL no. 24451), Dr. Valentina Coccia (Clinical Psychologist and Clinical Pedagogist) and Dr. Angelica Sola (Clinical Psychologist): approach and ethics.',
     crumb: 'About us',
     headerTitle: 'About us and the team',
     lead: 'A practice where clinical psychology, neuropsychology and pedagogy work together around the person.',
@@ -291,12 +291,12 @@ export const en: Dict = {
     ],
   },
   cv: {
-    title: 'Curriculum Vitae – Dr. Mirko Provini',
+    title: 'Curriculum Vitae – Dr Mirko Provini',
     description:
-      'Full Curriculum Vitae of Dr. Mirko Provini: professional registrations (OPL no. 24451), academic education, Master in Clinical Neuropsychology, clinical hypnosis, coaching and publications.',
-    crumb: 'CV Dr. Mirko Provini',
+      'Full Curriculum Vitae of Dr Mirko Provini: professional registrations (OPL no. 24451), academic education, Master in Clinical Neuropsychology, clinical hypnosis, coaching and publications.',
+    crumb: 'CV Dr Mirko Provini',
     eyebrow: 'Academic and Professional Profile',
-    headerTitle: 'Curriculum Vitae – Dr. Mirko Provini',
+    headerTitle: 'Curriculum Vitae – Dr Mirko Provini',
     lead: 'Clinical Psychologist (OPL no. 24451), Pedagogist, Hypnologist and Professional Coach. Academic education, specialisations, affiliations and awards.',
     backToAbout: 'Back to About us',
   },
@@ -425,7 +425,7 @@ export const en: Dict = {
   publications: {
     title: 'Publications & Projects',
     description:
-      'Publications, editorial collaboration with TXT-RSI and projects by Dr. Mirko Provini, clinical psychologist and neuropsychologist.',
+      'Publications, editorial collaboration with TXT-RSI and projects by Dr Mirko Provini, clinical psychologist and neuropsychologist.',
     crumb: 'Publications & Projects',
     lead: 'Editorial contributions, collaborations and projects of the studio.',
     more: 'More publications and projects will be added here. See also the',
@@ -434,7 +434,7 @@ export const en: Dict = {
   interviews: {
     title: 'Interviews',
     description:
-      'Interviews and media appearances of Dr. Mirko Provini, clinical psychologist at Studio PsyCoPed in Cremenaga (VA), Italy.',
+      'Interviews and media appearances of Dr Mirko Provini, clinical psychologist at Studio PsyCoPed in Cremenaga (VA), Italy.',
     crumb: 'Interviews',
     lead: 'Media appearances and interviews.',
     empty: 'The interviews are being migrated from the previous website. For press enquiries write to',

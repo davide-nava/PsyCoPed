@@ -38,7 +38,7 @@ assert.equal(escapeIcsText('a,b;c\\d\ne'), 'a\\,b\\;c\\\\d\\ne');
 assert.ok(foldIcsLine('x'.repeat(200)).split('\r\n').every((line) => new TextEncoder().encode(line).length <= 75));
 const ics = generateBookingIcs(
   {
-    date: '2026-12-10', time: '15:00', durationMinutes: 50, serviceLabel: 'Ipnosi', professionalName: 'Dr. Mirko Provini',
+    date: '2026-12-10', time: '15:00', durationMinutes: 50, serviceLabel: 'Ipnosi', professionalName: 'Dr Mirko Provini',
     formatLabel: 'In studio', location: 'Via Provinciale, 43, 21030 Cremenaga (VA)',
     labels: { summary: 'Richiesta appuntamento', pendingNotice: 'Non confermato', service: 'Servizio', professional: 'Professionista', format: 'Modalità' },
   },
