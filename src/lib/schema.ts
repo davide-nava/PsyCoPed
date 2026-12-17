@@ -2,6 +2,7 @@ import { site, getProfessionals } from '../config/site';
 import type { FaqItem } from '../data/faq';
 import { bcp47, getDict, localePath, type Locale } from '../i18n';
 import { withBase } from '../utils/url';
+import logoClean from '../assets/logo-psycoped-clean.png';
 
 /** Deployed origin (`site` in astro.config.mjs). */
 const origin = import.meta.env.SITE ?? site.url;
@@ -34,7 +35,7 @@ export const practiceSchema = (locale: Locale) => ({
   name: site.name,
   url: abs('/'),
   image: abs('/og-image.png'),
-  logo: abs('/images/logo-psycoped-clean.png'),
+  logo: new URL(logoClean.src, origin).href,
   description: getDict(locale).meta.practiceDescription,
   telephone: site.contact.phoneRaw,
   email: site.contact.email,
