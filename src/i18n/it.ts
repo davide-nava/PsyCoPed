@@ -303,6 +303,16 @@ export const it = {
     lead: 'Psicologo Clinico (OPL n. 24451), Pedagogista, Ipnologo e Professional Coach. Formazione accademica, specializzazioni, affiliazioni e riconoscimenti.',
     backToAbout: 'Torna a Chi siamo',
   },
+  cvCoccia: {
+    title: 'Curriculum Vitae – Dott.ssa Valentina Coccia',
+    description:
+      'Curriculum Vitae completo della Dott.ssa Valentina Coccia: Psicologa Clinica e Pedagogista Clinica. Esperienza in studio privato, scuole, contesti aziendali, formazione e specializzazioni.',
+    crumb: 'CV Dott.ssa Valentina Coccia',
+    eyebrow: 'Profilo Accademico e Professionale',
+    headerTitle: 'Curriculum Vitae – Dott.ssa Valentina Coccia',
+    lead: 'Psicologa Clinica e Pedagogista Clinica. Percorsi clinici, pedagogici, scolastici e organizzativi, formazione e specializzazioni.',
+    backToAbout: 'Torna a Chi siamo',
+  },
   studio: {
     title: 'Lo Studio a Cremenaga (VA) — Ambienti e Sale',
     description:

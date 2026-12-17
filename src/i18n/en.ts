@@ -300,6 +300,16 @@ export const en: Dict = {
     lead: 'Clinical Psychologist (OPL no. 24451), Pedagogist, Hypnologist and Professional Coach. Academic education, specialisations, affiliations and awards.',
     backToAbout: 'Back to About us',
   },
+  cvCoccia: {
+    title: 'Curriculum Vitae – Dr. Valentina Coccia',
+    description:
+      'Full Curriculum Vitae of Dr. Valentina Coccia: Clinical Psychologist and Clinical Pedagogist. Experience in private practice, schools, corporate contexts, academic education and specialisations.',
+    crumb: 'CV Dr. Valentina Coccia',
+    eyebrow: 'Academic and Professional Profile',
+    headerTitle: 'Curriculum Vitae – Dr. Valentina Coccia',
+    lead: 'Clinical Psychologist and Clinical Pedagogist. Clinical, pedagogical, school and organisational paths, academic education and specialisations.',
+    backToAbout: 'Back to About us',
+  },
   studio: {
     title: 'The Studio in Cremenaga (VA) — Spaces and Rooms',
     description:

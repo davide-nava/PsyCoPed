@@ -59,6 +59,8 @@ export interface Professional {
   phone: string;
   phoneRaw: string;
   email?: string;
+  cvPath: string;
+  linkedin?: string;
   specializations: string[];
   bio: string[];
 }
@@ -71,12 +73,16 @@ const professionalBase = {
     phone: '+39 347 521 3108',
     phoneRaw: '+393475213108',
     email: site.contact.email,
+    cvPath: '/cv-mirko-provini',
+    linkedin: 'https://www.linkedin.com/in/mirko-provini-b7385a150/',
   },
   coccia: {
     shortName: 'Valentina Coccia',
     // VERIFY: registration number to be provided by the professional
     phone: '+39 348 032 0892',
     phoneRaw: '+393480320892',
+    cvPath: '/cv-valentina-coccia',
+    linkedin: 'https://www.linkedin.com/in/valentina-coccia-230215a8/',
   },
 } as const;
 

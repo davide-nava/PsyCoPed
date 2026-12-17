@@ -22,7 +22,7 @@ export const personSchema = (key: 'provini' | 'coccia', locale: Locale) => {
     telephone: p.phoneRaw,
     ...(p.email ? { email: p.email } : {}),
     knowsAbout: p.specializations,
-    ...(key === 'provini' ? { sameAs: ['https://www.linkedin.com/in/mirko-provini-b7385a150/'] } : {}),
+    ...(p.linkedin ? { sameAs: [p.linkedin] } : {}),
     worksFor: { '@id': practiceId },
   };
 };

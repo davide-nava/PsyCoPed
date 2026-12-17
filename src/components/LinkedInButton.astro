@@ -1,11 +1,12 @@
 ---
 interface Props {
+  href: string;
   label: string;
   newTabText: string;
   bgClass?: string;
 }
 
-const { label, newTabText, bgClass = 'bg-surface' } = Astro.props;
+const { href, label, newTabText, bgClass = 'bg-surface' } = Astro.props;
 ---
 
 <a
@@ -13,7 +14,7 @@ const { label, newTabText, bgClass = 'bg-surface' } = Astro.props;
     'inline-flex min-h-12 items-center gap-2 rounded-full border border-line px-5 py-3 text-base font-semibold text-navy-900 no-underline transition-colors hover:border-navy-800 hover:bg-sage-100',
     bgClass,
   ]}
-  href="https://www.linkedin.com/in/mirko-provini-b7385a150/"
+  href={href}
   target="_blank"
   rel="noopener noreferrer"
 >

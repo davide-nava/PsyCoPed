@@ -41,7 +41,9 @@ const backBtnClass =
           <a class="btn btn-primary" href={l(`/prenota?professional=${provini.id}`)}>
             {a.bookWith} {provini.shortName}
           </a>
-          <LinkedInButton label={a.linkedinLabel} newTabText={t.common.newTab} bgClass="bg-white" />
+          {provini.linkedin && (
+            <LinkedInButton href={provini.linkedin} label={a.linkedinLabel} newTabText={t.common.newTab} bgClass="bg-white" />
+          )}
         </div>
       </div>
 
