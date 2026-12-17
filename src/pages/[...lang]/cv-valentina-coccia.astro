@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import LinkedInButton from '../../components/LinkedInButton.astro';
+import { getProfessionals } from '../../config/site';
+import { personSchema } from '../../lib/schema';
+import { i18n, getLocaleStaticPaths } from '../../i18n';
+
+export const getStaticPaths = getLocaleStaticPaths;
+
+const { locale, t, l } = i18n(Astro);
+const a = t.about;
+const cv = t.cvCoccia;
+const coccia = getProfessionals(locale).coccia;
+const crumbs = [
+  { name: a.crumb, href: l('/chi-sono') },
+  { name: cv.crumb, href: l('/cv-valentina-coccia') },
+];
+const backBtnClass =
+  'inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-white px-5 py-2.5 text-sm font-semibold text-navy-900 no-underline transition-colors hover:border-navy-800 hover:bg-sage-100';
+---
+
+<BaseLayout
+  title={cv.title}
+  description={cv.description}
+  pageType="ProfilePage"
+  crumbs={crumbs}
+  schemas={[{ '@context': 'https://schema.org', ...personSchema('coccia', locale) }]}
+>
+  <PageHeader title={cv.headerTitle} lead={cv.lead} eyebrow={cv.eyebrow} crumbs={crumbs} />
+
+  <section class="section bg-surface" aria-labelledby="cv-valentina-heading">
+    <div class="container-page">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <a class={backBtnClass} href={l('/chi-sono')}>
+          <span aria-hidden="true">←</span>
+          <span>{cv.backToAbout}</span>
+        </a>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a class="btn btn-primary" href={l(`/prenota?professional=${coccia.id}`)}>
+            {a.bookWith} {coccia.shortName}
+          </a>
+          {coccia.linkedin && (
+            <LinkedInButton href={coccia.linkedin} label={a.linkedinLabel} newTabText={t.common.newTab} bgClass="bg-white" />
+          )}
+        </div>
+      </div>
+
+      <h2 id="cv-valentina-heading" class="sr-only">{cv.headerTitle}</h2>
+
+      <article class="card mt-8 bg-white p-6 sm:p-10">
+        <div class="prose-clinic max-w-none text-ink">
+          {locale === 'it' ? (
+            <>
+              <p>
+                Valentina è una professionista che unisce rigore clinico, sguardo pedagogico e sensibilità organizzativa per accompagnare persone, gruppi e istituzioni nei momenti di crescita, cambiamento e complessità. Con oltre dieci anni di esperienza tra studio privato, scuole e contesti aziendali, costruisce percorsi su misura che valorizzano le risorse individuali e sistemiche, promuovendo benessere, autonomia e qualità delle relazioni.
+              </p>
+              <p>
+                Al centro del suo lavoro c’è un’etica chiara: rispetto profondo della persona, ascolto autentico, responsabilità deontologica e attenzione alle fragilità, tradotte in interventi concreti, accessibili e orientati al cambiamento reale.
+              </p>
+              <p>
+                In libera professione collabora con realtà aziendali e istituzionali su temi legati allo sviluppo delle persone, alla pedagogia del lavoro, alle perizie e ai processi di valutazione e selezione HR. Osserva e valorizza il potenziale umano con equilibrio, chiarezza metodologica e attenzione al contesto organizzativo.
+              </p>
+              <p>
+                All’interno di due istituti comprensivi paritari del Luinese (Infanzia, Primaria e Secondaria di I grado) coordina interventi clinici ed educativi integrati: dal lavoro preventivo agli screening, fino ai laboratori su emozioni, bullismo e cyberbullismo e allo sportello d’ascolto, offre uno spazio di confronto e sostegno strategico per bambine, bambini, ragazzi, famiglie e docenti, costruendo ponti tra cura e apprendimento.
+              </p>
+              <p>
+                Nel suo studio accoglie persone e famiglie offrendo percorsi clinici e pedagogici personalizzati, orientati al recupero delle funzioni cognitive, al sostegno emotivo-relazionale e allo sviluppo dell’autonomia, sempre nel segno di una relazione terapeutica ed educativa sicura, rispettosa e trasformativa.
+              </p>
+
+              <h2>Percorsi pregressi in ambito scolastico, sociale e HR</h2>
+              <p>
+                Ha arricchito la sua visione multidisciplinare lavorando come insegnante di Scienze Umane e insegnante di sostegno didattico; in ambito educativo e sociale come pedagogista della disabilità; nella ricerca e selezione delle risorse umane presso un'azienda internazionale. Ogni tappa ha affinato la sua capacità di leggere i contesti con duttilità, empatia e senso pratico.
+              </p>
+
+              <h2>Formazione e specializzazioni</h2>
+              <ul>
+                <li>Laurea Magistrale in Psicologia Clinica e della Riabilitazione (110 e lode/100)</li>
+                <li>Laurea Magistrale in Consulenza Pedagogica per la Disabilità e la Marginalità — Università Cattolica del Sacro Cuore di Milano (110 e lode/100)</li>
+                <li>Laurea Triennale in Sociologia, corso Scienze dei Fenomeni Sociali e dei Processi Organizzativi — Università Cattolica del Sacro Cuore di Milano (110 e lode/100)</li>
+                <li>Diploma di Scuola Secondaria Superiore — Liceo Scientifico sperimentale (indirizzo Scienze Umane) presso il Liceo "Marie Curie" di Tradate (VA)</li>
+              </ul>
+
+              <h2>Percorsi formativi e abilitazioni:</h2>
+              <p>
+                Specializzanda in psicoterapia dinamica, formazione come tecnico applicatore del metodo Feuerstein, Master in Psicopedagogia e didattica dei Disturbi Specifici dell'Apprendimento, oltre a molti altri corsi che hanno arricchito — e continuano ad affinare — la sua professionalità nell'ambito della formazione continua.
+              </p>
+            </>
+          ) : (
+            <>
+              <p>
+                Valentina is a professional who combines clinical rigour, a pedagogical perspective and organisational sensitivity to support individuals, groups and institutions through moments of growth, change and complexity. With over ten years of experience across private practice, schools and corporate contexts, she designs tailored paths that enhance individual and systemic resources, promoting well-being, autonomy and quality of relationships.
+              </p>
+              <p>
+                At the heart of her work lies a clear ethic: deep respect for the person, authentic listening, professional accountability and care for vulnerability, translated into concrete, accessible interventions aimed at real change.
+              </p>
+              <p>
+                In private practice she collaborates with companies and institutions on people development, workplace pedagogy, expert assessments and HR evaluation and selection processes. She observes and nurtures human potential with balance, methodological clarity and attention to the organisational context.
+              </p>
+              <p>
+                Within two accredited comprehensive school institutes in the Luino area (Preschool, Primary and Lower Secondary School) she coordinates integrated clinical and educational interventions: from preventive work and screenings to workshops on emotions, bullying and cyberbullying, as well as a listening desk, offering a space for dialogue and strategic support for children, adolescents, families and teachers, building bridges between care and learning.
+              </p>
+              <p>
+                In her studio she welcomes individuals and families, offering personalised clinical and pedagogical paths aimed at recovering cognitive functions, providing emotional-relational support and fostering autonomy, always within a safe, respectful and transformative therapeutic and educational relationship.
+              </p>
+
+              <h2>Previous experience in school, social and HR settings</h2>
+              <p>
+                She enriched her multidisciplinary perspective by working as a Human Sciences teacher and special-needs support teacher; in the educational and social sector as a disability pedagogist; and in human resources recruitment and selection at an international company. Each stage sharpened her ability to read contexts with flexibility, empathy and practical judgement.
+              </p>
+
+              <h2>Education and specialisations</h2>
+              <ul>
+                <li>Master’s Degree in Clinical and Rehabilitation Psychology (110/100 cum laude)</li>
+                <li>Master’s Degree in Pedagogical Counselling for Disability and Marginalisation — Università Cattolica del Sacro Cuore, Milan (110/100 cum laude)</li>
+                <li>Bachelor’s Degree in Sociology, Social Phenomena and Organisational Processes — Università Cattolica del Sacro Cuore, Milan (110/100 cum laude)</li>
+                <li>Upper Secondary School Diploma — Experimental Scientific High School (Human Sciences track) at Liceo "Marie Curie" in Tradate (VA)</li>
+              </ul>
+
+              <h2>Training paths and qualifications:</h2>
+              <p>
+                Trainee in dynamic psychotherapy, trained as an applied practitioner of the Feuerstein method, Master in Psychopedagogy and Didactics of Specific Learning Disorders, alongside many other courses that have enriched — and continue to refine — her professionalism as part of ongoing continuing education.
+              </p>
+            </>
+          )}
+        </div>
+      </article>
+
+      <div class="mt-10 flex justify-start">
+        <a class={backBtnClass} href={l('/chi-sono')}>
+          <span aria-hidden="true">←</span>
+          <span>{cv.backToAbout}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

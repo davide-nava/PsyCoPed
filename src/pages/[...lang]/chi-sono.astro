@@ -49,14 +49,10 @@ const crumbs = [{ name: a.crumb, href: l('/chi-sono') }];
           <p class="mt-6">{a.phoneLabel} <a href={`tel:${p.phoneRaw}`}>{p.phone}</a></p>
           <div class="mt-5 flex flex-wrap items-center gap-3 pt-1">
             <a class="btn btn-primary" href={l(`/prenota?professional=${p.id}`)}>{a.bookWith} {p.shortName}</a>
-            {p.id === 'provini' && (
-              <>
-                <a class="btn btn-secondary" href={l('/cv-mirko-provini')}>
-                  {a.readFullCv}
-                </a>
-                <LinkedInButton label={a.linkedinLabel} newTabText={t.common.newTab} />
-              </>
-            )}
+            <a class="btn btn-secondary" href={l(p.cvPath)}>
+              {a.readFullCv}
+            </a>
+            {p.linkedin && <LinkedInButton href={p.linkedin} label={a.linkedinLabel} newTabText={t.common.newTab} />}
           </div>
         </article>
       ))}
