@@ -62,7 +62,7 @@ export const it = {
     explore: 'Esplora',
     emergencyLabel: 'Emergenze:',
     emergencyBefore: 'questo sito non è un servizio di emergenza. In caso di pericolo immediato chiama il',
-    credits: 'Dr Mirko Provini — Psicologo Clinico, OPL n. 24451.',
+    credits: 'Dr. Mirko Provini — Psicologo Clinico, OPL n. 24451.',
     privacy: 'Privacy Policy',
     cookies: 'Cookie Policy',
     legal: 'Note legali',
@@ -269,9 +269,9 @@ export const it = {
     faqAll: 'Tutte le FAQ →',
   },
   about: {
-    title: 'Chi siamo: Dr Mirko Provini, Dr.ssa Valentina Coccia e Dr.ssa Sola',
+    title: 'Chi siamo: Dr. Mirko Provini, Dr.ssa Valentina Coccia e Dr.ssa Sola',
     description:
-      'Conosci il Dr Mirko Provini (Psicologo Clinico, OPL n. 24451), la Dr.ssa Valentina Coccia (Psicologo e Pedagogista Clinico) e la Dr.ssa Angelica Sola (Psicologa Clinica): approccio ed etica.',
+      'Conosci il Dr. Mirko Provini (Psicologo Clinico, OPL n. 24451), la Dr.ssa Valentina Coccia (Psicologo e Pedagogista Clinico) e la Dr.ssa Angelica Sola (Psicologa Clinica): approccio ed etica.',
     crumb: 'Chi siamo',
     headerTitle: 'Chi siamo e l’équipe',
     lead: 'Uno studio in cui psicologia clinica, neuropsicologia e pedagogia lavorano insieme intorno alla persona.',
@@ -294,12 +294,12 @@ export const it = {
     ],
   },
   cv: {
-    title: 'Curriculum Vitae – Dr Mirko Provini',
+    title: 'Curriculum Vitae – Dr. Mirko Provini',
     description:
-      'Curriculum Vitae completo del Dr Mirko Provini: iscrizioni e albi (OPL n. 24451), formazione accademica, master in neuropsicologia, ipnosi clinica, coaching e pubblicazioni.',
-    crumb: 'CV Dr Mirko Provini',
+      'Curriculum Vitae completo del Dr. Mirko Provini: iscrizioni e albi (OPL n. 24451), formazione accademica, master in neuropsicologia, ipnosi clinica, coaching e pubblicazioni.',
+    crumb: 'CV Dr. Mirko Provini',
     eyebrow: 'Profilo Accademico e Professionale',
-    headerTitle: 'Curriculum Vitae – Dr Mirko Provini',
+    headerTitle: 'Curriculum Vitae – Dr. Mirko Provini',
     lead: 'Psicologo Clinico (OPL n. 24451), Pedagogista, Ipnologo e Professional Coach. Formazione accademica, specializzazioni, affiliazioni e riconoscimenti.',
     backToAbout: 'Torna a Chi siamo',
   },
@@ -428,7 +428,7 @@ export const it = {
   publications: {
     title: 'Pubblicazioni & Progetti',
     description:
-      'Pubblicazioni, collaborazioni editoriali con TXT-RSI e progetti del Dr Mirko Provini, psicologo clinico e neuropsicologo.',
+      'Pubblicazioni, collaborazioni editoriali con TXT-RSI e progetti del Dr. Mirko Provini, psicologo clinico e neuropsicologo.',
     crumb: 'Pubblicazioni & Progetti',
     lead: 'Contributi editoriali, collaborazioni e progetti dello studio.',
     more: 'Altre pubblicazioni e progetti verranno aggiunti qui. Vedi anche le',
@@ -437,7 +437,7 @@ export const it = {
   interviews: {
     title: 'Interviste',
     description:
-      'Interviste e interventi sui media del Dr Mirko Provini, psicologo clinico dello Studio PsyCoPed a Cremenaga (VA).',
+      'Interviste e interventi sui media del Dr. Mirko Provini, psicologo clinico dello Studio PsyCoPed a Cremenaga (VA).',
     crumb: 'Interviste',
     lead: 'Interventi e interviste sui media.',
     empty: 'Le interviste sono in corso di migrazione dal sito precedente. Per richieste stampa scrivi a',

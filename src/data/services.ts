@@ -182,7 +182,7 @@ const text: Record<Locale, Record<Slug, ServiceText>> = {
       seo: {
         title: 'Ipnosi a Cremenaga (VA)',
         description:
-          'Ipnosi come supporto al rilassamento, al dolore e alle componenti emotive e psicosomatiche, con il Dr Mirko Provini a Cremenaga (VA).',
+          'Ipnosi come supporto al rilassamento, al dolore e alle componenti emotive e psicosomatiche, con il Dr. Mirko Provini a Cremenaga (VA).',
       },
     },
     'professional-coaching': {
@@ -361,7 +361,7 @@ const text: Record<Locale, Record<Slug, ServiceText>> = {
       seo: {
         title: 'Hypnosis in Cremenaga (VA)',
         description:
-          'Hypnosis as support for relaxation, pain and emotional and psychosomatic components, with Dr Mirko Provini in Cremenaga (VA), Italy.',
+          'Hypnosis as support for relaxation, pain and emotional and psychosomatic components, with Dr. Mirko Provini in Cremenaga (VA), Italy.',
       },
     },
     'professional-coaching': {

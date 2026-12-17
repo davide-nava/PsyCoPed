@@ -93,7 +93,7 @@ const professionalBase = {
 const professionalText: Record<Locale, Record<ProfessionalId, LocalizedFields>> = {
   it: {
     provini: {
-      name: 'Dr Mirko Provini',
+      name: 'Dr. Mirko Provini',
       title: 'Psicologo Clinico',
       registration: 'Iscritto all’Ordine degli Psicologi della Lombardia (OPL), n. 24451',
       specializations: ['Neuropsicologia', 'Pedagogia', 'Ipnosi', 'Professional Coaching'],
@@ -123,7 +123,7 @@ const professionalText: Record<Locale, Record<ProfessionalId, LocalizedFields>> 
   },
   en: {
     provini: {
-      name: 'Dr Mirko Provini',
+      name: 'Dr. Mirko Provini',
       title: 'Clinical Psychologist',
       registration: 'Registered with the Lombardy Order of Psychologists (OPL), no. 24451',
       specializations: ['Neuropsychology', 'Pedagogy', 'Hypnosis', 'Professional Coaching'],
