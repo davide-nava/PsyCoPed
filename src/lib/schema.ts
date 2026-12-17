@@ -1,4 +1,4 @@
-import { site, getProfessionals } from '../config/site';
+import { site, getProfessionals, type ProfessionalId } from '../config/site';
 import type { FaqItem } from '../data/faq';
 import { bcp47, getDict, localePath, type Locale } from '../i18n';
 import { withBase } from '../utils/url';
@@ -13,14 +13,14 @@ const id = (locale: Locale, path: string) => abs(localePath(locale, path));
 /** Language-independent entity id (the practice is one entity across locales). */
 const practiceId = abs('/#practice');
 
-export const personSchema = (key: 'provini' | 'coccia', locale: Locale) => {
+export const personSchema = (key: ProfessionalId, locale: Locale) => {
   const p = getProfessionals(locale)[key];
   return {
     '@type': 'Person',
     '@id': `${id(locale, '/chi-sono')}#${key}`,
     name: p.name,
     jobTitle: p.title,
-    telephone: p.phoneRaw,
+    ...(p.phoneRaw ? { telephone: p.phoneRaw } : {}),
     ...(p.email ? { email: p.email } : {}),
     knowsAbout: p.specializations,
     ...(p.linkedin ? { sameAs: [p.linkedin] } : {}),
@@ -54,7 +54,7 @@ export const practiceSchema = (locale: Locale) => ({
     closes: h.closes,
   })),
   availableLanguage: ['it', 'en'],
-  employee: [personSchema('provini', locale), personSchema('coccia', locale)],
+  employee: [personSchema('provini', locale), personSchema('coccia', locale), personSchema('sola', locale)],
 });
 
 export const faqSchema = (items: FaqItem[]) => ({

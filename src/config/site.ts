@@ -48,7 +48,7 @@ export const site = {
   emergencyNumber: '112',
 } as const;
 
-export type ProfessionalId = 'provini' | 'coccia';
+export type ProfessionalId = 'provini' | 'coccia' | 'sola';
 
 export interface Professional {
   id: ProfessionalId;
@@ -56,8 +56,8 @@ export interface Professional {
   shortName: string;
   title: string;
   registration?: string;
-  phone: string;
-  phoneRaw: string;
+  phone?: string;
+  phoneRaw?: string;
   email?: string;
   cvPath: string;
   linkedin?: string;
@@ -84,6 +84,10 @@ const professionalBase = {
     cvPath: '/cv-valentina-coccia',
     linkedin: 'https://www.linkedin.com/in/valentina-coccia-230215a8/',
   },
+  sola: {
+    shortName: 'Angelica Sola',
+    cvPath: '/cv-angelica-sola',
+  },
 } as const;
 
 const professionalText: Record<Locale, Record<ProfessionalId, LocalizedFields>> = {
@@ -105,6 +109,15 @@ const professionalText: Record<Locale, Record<ProfessionalId, LocalizedFields>> 
       bio: [
         'Psicologo Clinico e Pedagogista Clinico, affianca nello Studio PsyCoPed persone e famiglie in percorsi di sostegno psicologico e pedagogico.',
         'Il suo lavoro integra la prospettiva clinica e quella educativa, con attenzione ai percorsi di crescita, apprendimento e relazione.',
+      ],
+    },
+    sola: {
+      name: 'Dr.ssa Angelica Sola',
+      title: 'Psicologa Clinica',
+      specializations: ['Psicologia Clinica', 'Neuropsicologia', 'Età Evolutiva e Apprendimento'],
+      bio: [
+        'Psicologa Clinica, integra la formazione clinica e riabilitativa con l’esperienza nei contesti scolastici, educativi e neuropsicologici.',
+        'Accompagna persone, bambini, ragazzi e famiglie con ascolto autentico, attenzione alle risorse individuali e percorsi di potenziamento degli apprendimenti.',
       ],
     },
   },
@@ -129,12 +142,21 @@ const professionalText: Record<Locale, Record<ProfessionalId, LocalizedFields>> 
         'Her work integrates the clinical and educational perspectives, with attention to paths of growth, learning and relationships.',
       ],
     },
+    sola: {
+      name: 'Dr. Angelica Sola',
+      title: 'Clinical Psychologist',
+      specializations: ['Clinical Psychology', 'Neuropsychology', 'Child Development & Learning'],
+      bio: [
+        'Clinical Psychologist, she integrates clinical and rehabilitation training with experience in school, educational and neuropsychological settings.',
+        'She supports individuals, children, adolescents and families with authentic listening, attention to personal resources and learning enhancement paths.',
+      ],
+    },
   },
 };
 
 export function getProfessionals(locale: Locale): Record<ProfessionalId, Professional> {
   const build = (id: ProfessionalId): Professional => ({ id, ...professionalBase[id], ...professionalText[locale][id] });
-  return { provini: build('provini'), coccia: build('coccia') };
+  return { provini: build('provini'), coccia: build('coccia'), sola: build('sola') };
 }
 
 /** Navigation entries; labels live in the i18n dictionaries (`nav.<key>`). */

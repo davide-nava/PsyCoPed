@@ -7,6 +7,7 @@ import { getProfessionals } from '../../config/site';
 import { personSchema } from '../../lib/schema';
 import { i18n, getLocaleStaticPaths } from '../../i18n';
 import mirkoPhoto from '../../assets/team/mirko-provini.jpeg';
+import angelicaPhoto from '../../assets/team/angelica-sola.jpeg';
 
 export const getStaticPaths = getLocaleStaticPaths;
 
@@ -21,21 +22,21 @@ const crumbs = [{ name: a.crumb, href: l('/chi-sono') }];
   description={a.description}
   pageType="AboutPage"
   crumbs={crumbs}
-  schemas={[{ '@context': 'https://schema.org', ...personSchema('provini', locale) }, { '@context': 'https://schema.org', ...personSchema('coccia', locale) }]}>
+  schemas={[{ '@context': 'https://schema.org', ...personSchema('provini', locale) }, { '@context': 'https://schema.org', ...personSchema('coccia', locale) }, { '@context': 'https://schema.org', ...personSchema('sola', locale) }]}>
   <PageHeader title={a.headerTitle} lead={a.lead} crumbs={crumbs} />
 
   <section class="section">
-    <div class="container-page grid gap-8 lg:grid-cols-2">
+    <div class="container-page grid gap-8 md:grid-cols-2 lg:grid-cols-3">
       {Object.values(professionals).map((p) => (
         <article id={p.id} class="card flex flex-col" aria-labelledby={`${p.id}-name`}>
-          {p.id === 'provini' && (
+          {(p.id === 'provini' || p.id === 'sola') && (
             <div class="mb-6 overflow-hidden rounded-xl border border-line bg-sage-100">
               <Image
-                src={mirkoPhoto}
-                alt="Dr. Mirko Provini - Psicologo Clinico e Pedagogista"
+                src={p.id === 'provini' ? mirkoPhoto : angelicaPhoto}
+                alt={`${p.name} - ${p.title}`}
                 format="webp"
                 widths={[360, 540, 720, 900]}
-                sizes="(max-width: 1023px) calc(100vw - 2.5rem), 540px"
+                sizes="(max-width: 767px) calc(100vw - 2.5rem), (max-width: 1023px) 45vw, 360px"
                 class="block h-auto w-full"
               />
             </div>
@@ -46,7 +47,7 @@ const crumbs = [{ name: a.crumb, href: l('/chi-sono') }];
           <div class="mt-5 space-y-4">{p.bio.map((para) => <p>{para}</p>)}</div>
           <h3 class="mt-6 !text-lg">{a.areas}</h3>
           <ul class="mt-2 flex flex-wrap gap-2">{p.specializations.map((s) => <li class="rounded-full bg-sage-100 px-3 py-1 text-sm font-medium text-navy-900">{s}</li>)}</ul>
-          <p class="mt-6">{a.phoneLabel} <a href={`tel:${p.phoneRaw}`}>{p.phone}</a></p>
+          {p.phone && <p class="mt-6">{a.phoneLabel} <a href={`tel:${p.phoneRaw}`}>{p.phone}</a></p>}
           <div class="mt-5 flex flex-wrap items-center gap-3 pt-1">
             <a class="btn btn-primary" href={l(`/prenota?professional=${p.id}`)}>{a.bookWith} {p.shortName}</a>
             <a class="btn btn-secondary" href={l(p.cvPath)}>

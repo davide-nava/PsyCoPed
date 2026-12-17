@@ -266,9 +266,9 @@ export const en: Dict = {
     faqAll: 'All FAQs →',
   },
   about: {
-    title: 'About us: Dr. Provini and Dr. Coccia',
+    title: 'About us: Dr. Provini, Dr. Coccia and Dr. Sola',
     description:
-      'Meet Dr. Mirko Provini (Clinical Psychologist, OPL no. 24451) and Dr. Valentina Coccia (Clinical Psychologist and Clinical Pedagogist): approach and ethics.',
+      'Meet Dr. Mirko Provini (Clinical Psychologist, OPL no. 24451), Dr. Valentina Coccia (Clinical Psychologist and Clinical Pedagogist) and Dr. Angelica Sola (Clinical Psychologist): approach and ethics.',
     crumb: 'About us',
     headerTitle: 'About us and the team',
     lead: 'A practice where clinical psychology, neuropsychology and pedagogy work together around the person.',
@@ -308,6 +308,16 @@ export const en: Dict = {
     eyebrow: 'Academic and Professional Profile',
     headerTitle: 'Curriculum Vitae – Dr. Valentina Coccia',
     lead: 'Clinical Psychologist and Clinical Pedagogist. Clinical, pedagogical, school and organisational paths, academic education and specialisations.',
+    backToAbout: 'Back to About us',
+  },
+  cvSola: {
+    title: 'Curriculum Vitae – Dr. Angelica Sola',
+    description:
+      'Full Curriculum Vitae of Dr. Angelica Sola: Clinical Psychologist. Clinical, rehabilitation and neuropsychological training, child development and learning support.',
+    crumb: 'CV Dr. Angelica Sola',
+    eyebrow: 'Academic and Professional Profile',
+    headerTitle: 'Curriculum Vitae – Dr. Angelica Sola',
+    lead: 'Clinical Psychologist. Clinical and rehabilitation training, neuropsychology, learning support and child development.',
     backToAbout: 'Back to About us',
   },
   studio: {

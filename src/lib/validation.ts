@@ -22,7 +22,7 @@ export interface ContactPayload {
 export interface BookingPayload {
   service: string;
   format: 'studio' | 'online';
-  professional: 'provini' | 'coccia' | 'any';
+  professional: 'provini' | 'coccia' | 'sola' | 'any';
   date: string; // YYYY-MM-DD
   time: string; // HH:MM
   name: string;

@@ -39,7 +39,7 @@ Routes: `/`, `/chi-sono`, `/servizi`, `/servizi/[slug]`, `/come-funziona`, `/pre
 
 1. Production domain (`astro.config.mjs`, `site.ts`, `robots.txt`).
 2. **Partita IVA, codice fiscale**, fee schedule, professional liability insurance (`site.ts`, `/note-legali`).
-3. Dott.ssa Coccia's Albo registration number and bio details (only title and phone were available).
+3. Dr.ssa Coccia's Albo registration number and bio details (only title and phone were available).
 4. Opening hours, session durations, cancellation policy (24 h is a sample), real availability.
 5. Legacy content still to migrate: publications, interviews, videos, discography, music projects (`src/data/content.ts`). The legacy sites were not scraped; content came from the project brief.
 6. Privacy / Cookie / Note legali are **drafts**: have them reviewed by legal counsel / DPO; list actual processors; remove `DraftBanner`.
