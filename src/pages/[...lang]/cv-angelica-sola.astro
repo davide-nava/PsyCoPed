@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import LinkedInButton from '../../components/LinkedInButton.astro';
+import { getProfessionals } from '../../config/site';
+import { personSchema } from '../../lib/schema';
+import { i18n, getLocaleStaticPaths } from '../../i18n';
+
+export const getStaticPaths = getLocaleStaticPaths;
+
+const { locale, t, l } = i18n(Astro);
+const a = t.about;
+const cv = t.cvSola;
+const sola = getProfessionals(locale).sola;
+const crumbs = [
+  { name: a.crumb, href: l('/chi-sono') },
+  { name: cv.crumb, href: l('/cv-angelica-sola') },
+];
+const backBtnClass =
+  'inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-white px-5 py-2.5 text-sm font-semibold text-navy-900 no-underline transition-colors hover:border-navy-800 hover:bg-sage-100';
+---
+
+<BaseLayout
+  title={cv.title}
+  description={cv.description}
+  pageType="ProfilePage"
+  crumbs={crumbs}
+  schemas={[{ '@context': 'https://schema.org', ...personSchema('sola', locale) }]}
+>
+  <PageHeader title={cv.headerTitle} lead={cv.lead} eyebrow={cv.eyebrow} crumbs={crumbs} />
+
+  <section class="section bg-surface" aria-labelledby="cv-angelica-heading">
+    <div class="container-page">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <a class={backBtnClass} href={l('/chi-sono')}>
+          <span aria-hidden="true">←</span>
+          <span>{cv.backToAbout}</span>
+        </a>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a class="btn btn-primary" href={l(`/prenota?professional=${sola.id}`)}>
+            {a.bookWith} {sola.shortName}
+          </a>
+          {sola.linkedin && (
+            <LinkedInButton href={sola.linkedin} label={a.linkedinLabel} newTabText={t.common.newTab} bgClass="bg-white" />
+          )}
+        </div>
+      </div>
+
+      <h2 id="cv-angelica-heading" class="sr-only">{cv.headerTitle}</h2>
+
+      <article class="card mt-8 bg-white p-6 sm:p-10">
+        <div class="prose-clinic max-w-none text-ink">
+          {locale === 'it' ? (
+            <>
+              <p>
+                Angelica coniuga la formazione psicologica clinica e riabilitativa con l’esperienza maturata nei contesti scolastici ed educativi, sviluppando uno sguardo attento alle interconnessioni tra funzionamento cognitivo, dimensione emotiva, relazioni e contesti di vita. Il suo interesse professionale si orienta verso la comprensione del funzionamento psicologico, del mondo interno della persona e delle dinamiche che si intrecciano tra storia individuale, esperienze relazionali e vissuti emotivi. Ritiene fondamentale andare oltre la manifestazione della difficoltà, riconoscendone i significati e prestando attenzione ai bisogni, alle risorse e alle fragilità che non sempre trovano espressione.
+              </p>
+              <p>
+                Al centro del suo operato si colloca una concezione della persona che non si esaurisce nella diagnosi, nella difficoltà o nella prestazione, ma che riconosce il valore della storia individuale, delle risorse e dei bisogni, anche quando questi faticano a trovare espressione. A guidarla sono il rispetto dell’unicità individuale, l’ascolto autentico e non giudicante, la responsabilità deontologica e la tutela della dignità e dell’autodeterminazione della persona. Riconosce nella formazione continua e nel confronto interdisciplinare presupposti imprescindibili di una pratica psicologica consapevole e responsabile.
+              </p>
+              <p>
+                La sua formazione si è arricchita in ambito neuropsicologico presso la Casa di Cura Privata per la Riabilitazione “Le Terrazze” di Cunardo, dove ha svolto entrambi i tirocini universitari in affiancamento a una neuropsicologa, approfondendo i processi di valutazione e riabilitazione cognitiva e il valore di una presa in carico multidisciplinare e centrata sulla persona.
+              </p>
+              <p>
+                L’esperienza nell’insegnamento e nel sostegno didattico le ha consentito di sviluppare una particolare attenzione all’età evolutiva, ai disturbi del neurosviluppo e alle interconnessioni tra processi di apprendimento, funzionamento cognitivo e dimensione emotivo-relazionale. Nei percorsi di potenziamento degli apprendimenti promuove lo sviluppo dell’autonomia, della consapevolezza e della fiducia nelle proprie capacità, valorizzando le specificità individuali.
+              </p>
+              <p>
+                Una particolare sensibilità è rivolta ai vissuti psicologici legati alla malattia e alle ripercussioni sul sistema familiare. A questo ambito ha dedicato la propria tesi magistrale, approfondendo la vulnerabilità psicologica e la valutazione clinica dei fratelli di bambini con patologia oncologica. Da qui emerge un interesse verso quelle forme di sofferenza che, pur non essendo immediatamente visibili, necessitano di riconoscimento e ascolto.
+              </p>
+              <p>
+                Considera la formazione continua, il confronto interdisciplinare e la capacità di interrogarsi criticamente sul proprio operato elementi imprescindibili della professionalità psicologica, nella consapevolezza che la comprensione dell’altro richieda rigore, sensibilità e apertura alla complessità.
+              </p>
+
+              <h2>Formazione accademica:</h2>
+              <ul>
+                <li>Laurea Magistrale in Psicologia Clinica e della Riabilitazione</li>
+                <li>Laurea Triennale in Scienze e Tecniche Psicologiche.</li>
+                <li>Diploma di Scuola Secondaria Superiore - Liceo Classico</li>
+              </ul>
+            </>
+          ) : (
+            <>
+              <p>
+                Angelica combines clinical and rehabilitation psychological training with experience gained in school and educational settings, developing a careful perspective on the interconnections between cognitive functioning, the emotional dimension, relationships and life contexts. Her professional interest focuses on understanding psychological functioning, the person’s inner world and the dynamics intertwining individual history, relational experiences and emotional life. She considers it essential to look beyond the surface of a difficulty, recognising its meanings and paying attention to needs, resources and vulnerabilities that do not always find expression.
+              </p>
+              <p>
+                At the heart of her work is a view of the person that is not reduced to diagnosis, difficulty or performance, but recognises the value of individual history, resources and needs, even when these struggle to be voiced. She is guided by respect for individual uniqueness, authentic and non-judgemental listening, professional accountability and the protection of personal dignity and self-determination. She recognises continuing education and interdisciplinary dialogue as indispensable foundations of conscious and responsible psychological practice.
+              </p>
+              <p>
+                Her training was enriched in the neuropsychological field at the “Le Terrazze” Private Rehabilitation Clinic in Cunardo, where she completed both university internships alongside a neuropsychologist, deepening her knowledge of cognitive assessment and rehabilitation processes and the value of multidisciplinary, person-centred care.
+              </p>
+              <p>
+                Her experience in teaching and special-needs educational support has enabled her to develop particular attention to child and adolescent development, neurodevelopmental disorders and the interconnections between learning processes, cognitive functioning and the emotional-relational dimension. In learning enhancement paths she promotes autonomy, awareness and confidence in one’s abilities, valuing individual strengths.
+              </p>
+              <p>
+                She has a particular sensitivity to the psychological experiences linked to illness and their repercussions on the family system. She dedicated her Master’s thesis to this area, exploring the psychological vulnerability and clinical assessment of siblings of children with oncological conditions. This reflects an interest in forms of suffering that, while not immediately visible, require recognition and attentive listening.
+              </p>
+              <p>
+                She regards continuing education, interdisciplinary exchange and the ability to reflect critically on one’s own practice as essential elements of psychological professionalism, aware that understanding another person requires rigour, sensitivity and openness to complexity.
+              </p>
+
+              <h2>Academic education:</h2>
+              <ul>
+                <li>Master’s Degree in Clinical and Rehabilitation Psychology</li>
+                <li>Bachelor’s Degree in Psychological Sciences and Techniques</li>
+                <li>Upper Secondary School Diploma - Classical High School (Liceo Classico)</li>
+              </ul>
+            </>
+          )}
+        </div>
+      </article>
+
+      <div class="mt-10 flex justify-start">
+        <a class={backBtnClass} href={l('/chi-sono')}>
+          <span aria-hidden="true">←</span>
+          <span>{cv.backToAbout}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
