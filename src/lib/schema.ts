@@ -54,7 +54,7 @@ export const practiceSchema = (locale: Locale) => ({
     closes: h.closes,
   })),
   availableLanguage: ['it', 'en'],
-  employee: [personSchema('provini', locale), personSchema('coccia', locale), personSchema('sola', locale)],
+  employee: [personSchema('provini', locale), personSchema('coccia', locale), personSchema('sola', locale), personSchema('detoma', locale)],
 });
 
 export const faqSchema = (items: FaqItem[]) => ({

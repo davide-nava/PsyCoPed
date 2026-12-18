@@ -269,9 +269,9 @@ export const it = {
     faqAll: 'Tutte le FAQ →',
   },
   about: {
-    title: 'Chi siamo: Dr. Mirko Provini, Dr.ssa Valentina Coccia e Dr.ssa Sola',
+    title: 'Chi siamo: Dr. Provini, Dr.ssa Coccia, Dr.ssa Sola e Dr.ssa De Toma',
     description:
-      'Conosci il Dr. Mirko Provini (Psicologo Clinico, OPL n. 24451), la Dr.ssa Valentina Coccia (Psicologo e Pedagogista Clinico) e la Dr.ssa Angelica Sola (Psicologa Clinica): approccio ed etica.',
+      'Conosci il Dr. Mirko Provini (Psicologo Clinico, OPL n. 24451), la Dr.ssa Valentina Coccia (Psicologo e Pedagogista Clinico), la Dr.ssa Angelica Sola (Psicologa Clinica) e la Dr.ssa Elena De Toma (Psicologa Clinica e Neuropsicologa): approccio ed etica.',
     crumb: 'Chi siamo',
     headerTitle: 'Chi siamo e l’équipe',
     lead: 'Uno studio in cui psicologia clinica, neuropsicologia e pedagogia lavorano insieme intorno alla persona.',
@@ -321,6 +321,16 @@ export const it = {
     eyebrow: 'Profilo Accademico e Professionale',
     headerTitle: 'Curriculum Vitae – Dr.ssa Angelica Sola',
     lead: 'Psicologa Clinica. Formazione clinica e riabilitativa, neuropsicologia, sostegno didattico ed età evolutiva.',
+    backToAbout: 'Torna a Chi siamo',
+  },
+  cvDeToma: {
+    title: 'Curriculum Vitae – Dr.ssa Elena De Toma',
+    description:
+      'Curriculum Vitae completo della Dr.ssa Elena De Toma: Psicologa Clinica e Neuropsicologa. Esperienza ultraventennale in neuropsicologia clinica, età evolutiva, DSA e riabilitazione cognitiva.',
+    crumb: 'CV Dr.ssa Elena De Toma',
+    eyebrow: 'Profilo Accademico e Professionale',
+    headerTitle: 'Curriculum Vitae – Dr.ssa Elena De Toma',
+    lead: 'Psicologa Clinica e Neuropsicologa. Valutazione diagnostica e riabilitazione delle funzioni cognitive in età evolutiva, adulti e anziani.',
     backToAbout: 'Torna a Chi siamo',
   },
   studio: {

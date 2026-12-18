@@ -141,7 +141,7 @@ export function parseOccupiedFeed(data: unknown): OccupiedSlot[] {
   return list.filter(
     (s): s is OccupiedSlot =>
       !!s &&
-      (s.professional === 'provini' || s.professional === 'coccia' || s.professional === 'sola') &&
+      (s.professional === 'provini' || s.professional === 'coccia' || s.professional === 'sola' || s.professional === 'detoma') &&
       typeof s.date === 'string' &&
       /^\d{4}-\d{2}-\d{2}$/.test(s.date) &&
       typeof s.time === 'string' &&

@@ -48,7 +48,7 @@ export const site = {
   emergencyNumber: '112',
 } as const;
 
-export type ProfessionalId = 'provini' | 'coccia' | 'sola';
+export type ProfessionalId = 'provini' | 'coccia' | 'sola' | 'detoma';
 
 export interface Professional {
   id: ProfessionalId;
@@ -78,7 +78,6 @@ const professionalBase = {
   },
   coccia: {
     shortName: 'Valentina Coccia',
-    // VERIFY: registration number to be provided by the professional
     phone: '+39 348 032 0892',
     phoneRaw: '+393480320892',
     cvPath: '/cv-valentina-coccia',
@@ -87,6 +86,10 @@ const professionalBase = {
   sola: {
     shortName: 'Angelica Sola',
     cvPath: '/cv-angelica-sola',
+  },
+  detoma: {
+    shortName: 'Elena De Toma',
+    cvPath: '/cv-elena-de-toma',
   },
 } as const;
 
@@ -105,6 +108,7 @@ const professionalText: Record<Locale, Record<ProfessionalId, LocalizedFields>> 
     coccia: {
       name: 'Dr.ssa Valentina Coccia',
       title: 'Psicologo Clinico e Pedagogista Clinico',
+      registration: 'Iscritta all’Ordine degli Psicologi della Lombardia (OPL), n. 24557',
       specializations: ['Psicologia Clinica', 'Pedagogia Clinica'],
       bio: [
         'Psicologo Clinico e Pedagogista Clinico, affianca nello Studio PsyCoPed persone e famiglie in percorsi di sostegno psicologico e pedagogico.',
@@ -118,6 +122,15 @@ const professionalText: Record<Locale, Record<ProfessionalId, LocalizedFields>> 
       bio: [
         'Psicologa Clinica, integra la formazione clinica e riabilitativa con l’esperienza nei contesti scolastici, educativi e neuropsicologici.',
         'Accompagna persone, bambini, ragazzi e famiglie con ascolto autentico, attenzione alle risorse individuali e percorsi di potenziamento degli apprendimenti.',
+      ],
+    },
+    detoma: {
+      name: 'Dr.ssa Elena De Toma',
+      title: 'Psicologa Clinica e Neuropsicologa',
+      specializations: ['Neuropsicologia Clinica', 'Età Evolutiva e DSA', 'Riabilitazione Cognitiva'],
+      bio: [
+        'Laureata in Psicologia Clinica e di Comunità presso l’Università degli Studi di Padova, ha maturato oltre vent’anni di esperienza nella neuropsicologia clinica, occupandosi di valutazione diagnostica e riabilitazione delle funzioni cognitive.',
+        'Si occupa della valutazione cognitiva e neuropsicologica in età evolutiva (DSA e disturbi del neurosviluppo, componente dell’équipe multidisciplinare n. 50 di StudiFurini autorizzata da ATS Insubria) e dell’attività clinica e riabilitativa per adulti e anziani.',
       ],
     },
   },
@@ -136,6 +149,7 @@ const professionalText: Record<Locale, Record<ProfessionalId, LocalizedFields>> 
     coccia: {
       name: 'Dr.ssa Valentina Coccia',
       title: 'Clinical Psychologist and Clinical Pedagogist',
+      registration: 'Registered with the Lombardy Order of Psychologists (OPL), no. 24557',
       specializations: ['Clinical Psychology', 'Clinical Pedagogy'],
       bio: [
         'Clinical Psychologist and Clinical Pedagogist, at Studio PsyCoPed she supports individuals and families through psychological and pedagogical support paths.',
@@ -151,12 +165,21 @@ const professionalText: Record<Locale, Record<ProfessionalId, LocalizedFields>> 
         'She supports individuals, children, adolescents and families with authentic listening, attention to personal resources and learning enhancement paths.',
       ],
     },
+    detoma: {
+      name: 'Dr.ssa Elena De Toma',
+      title: 'Clinical Psychologist and Neuropsychologist',
+      specializations: ['Clinical Neuropsychology', 'Child Development & SLD', 'Cognitive Rehabilitation'],
+      bio: [
+        'Graduated in Clinical and Community Psychology at the University of Padua, she has over twenty years of experience in clinical neuropsychology, focusing on diagnostic assessment and rehabilitation of cognitive functions.',
+        'She conducts cognitive and neuropsychological assessments in children and adolescents (SLD and neurodevelopmental disorders, member of StudiFurini multidisciplinary team no. 50 authorised by ATS Insubria) as well as clinical and rehabilitative care for adults and older adults.',
+      ],
+    },
   },
 };
 
 export function getProfessionals(locale: Locale): Record<ProfessionalId, Professional> {
   const build = (id: ProfessionalId): Professional => ({ id, ...professionalBase[id], ...professionalText[locale][id] });
-  return { provini: build('provini'), coccia: build('coccia'), sola: build('sola') };
+  return { provini: build('provini'), coccia: build('coccia'), sola: build('sola'), detoma: build('detoma') };
 }
 
 /** Navigation entries; labels live in the i18n dictionaries (`nav.<key>`). */

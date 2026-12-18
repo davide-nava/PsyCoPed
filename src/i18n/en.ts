@@ -266,9 +266,9 @@ export const en: Dict = {
     faqAll: 'All FAQs →',
   },
   about: {
-    title: 'About us: Dr. Provini, Dr.ssa Coccia and Dr.ssa Sola',
+    title: 'About us: Dr. Provini, Dr.ssa Coccia, Dr.ssa Sola and Dr.ssa De Toma',
     description:
-      'Meet Dr. Mirko Provini (Clinical Psychologist, OPL no. 24451), Dr. Valentina Coccia (Clinical Psychologist and Clinical Pedagogist) and Dr. Angelica Sola (Clinical Psychologist): approach and ethics.',
+      'Meet Dr. Mirko Provini (Clinical Psychologist, OPL no. 24451), Dr. Valentina Coccia (Clinical Psychologist and Clinical Pedagogist), Dr. Angelica Sola (Clinical Psychologist) and Dr. Elena De Toma (Clinical Psychologist and Neuropsychologist): approach and ethics.',
     crumb: 'About us',
     headerTitle: 'About us and the team',
     lead: 'A practice where clinical psychology, neuropsychology and pedagogy work together around the person.',
@@ -318,6 +318,16 @@ export const en: Dict = {
     eyebrow: 'Academic and Professional Profile',
     headerTitle: 'Curriculum Vitae – Dr. Angelica Sola',
     lead: 'Clinical Psychologist. Clinical and rehabilitation training, neuropsychology, learning support and child development.',
+    backToAbout: 'Back to About us',
+  },
+  cvDeToma: {
+    title: 'Curriculum Vitae – Dr. Elena De Toma',
+    description:
+      'Full Curriculum Vitae of Dr. Elena De Toma: Clinical Psychologist and Neuropsychologist. Over twenty years of experience in clinical neuropsychology, child development, SLD and cognitive rehabilitation.',
+    crumb: 'CV Dr. Elena De Toma',
+    eyebrow: 'Academic and Professional Profile',
+    headerTitle: 'Curriculum Vitae – Dr. Elena De Toma',
+    lead: 'Clinical Psychologist and Neuropsychologist. Diagnostic assessment and rehabilitation of cognitive functions in children, adolescents, adults and older adults.',
     backToAbout: 'Back to About us',
   },
   studio: {

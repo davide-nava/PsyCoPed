@@ -9,6 +9,7 @@ import { i18n, getLocaleStaticPaths } from '../../i18n';
 import mirkoPhoto from '../../assets/team/mirko-provini.jpeg';
 import angelicaPhoto from '../../assets/team/angelica-sola.jpeg';
 import valentinaPhoto from '../../assets/team/valentina-coccia.jpeg';
+import elenaPhoto from '../../assets/team/Elena-De-Toma.jpeg';
 
 export const getStaticPaths = getLocaleStaticPaths;
 
@@ -20,6 +21,7 @@ const teamPhotos = {
   provini: mirkoPhoto,
   coccia: valentinaPhoto,
   sola: angelicaPhoto,
+  detoma: elenaPhoto,
 };
 ---
 
@@ -28,7 +30,7 @@ const teamPhotos = {
   description={a.description}
   pageType="AboutPage"
   crumbs={crumbs}
-  schemas={[{ '@context': 'https://schema.org', ...personSchema('provini', locale) }, { '@context': 'https://schema.org', ...personSchema('coccia', locale) }, { '@context': 'https://schema.org', ...personSchema('sola', locale) }]}>
+  schemas={[{ '@context': 'https://schema.org', ...personSchema('provini', locale) }, { '@context': 'https://schema.org', ...personSchema('coccia', locale) }, { '@context': 'https://schema.org', ...personSchema('sola', locale) }, { '@context': 'https://schema.org', ...personSchema('detoma', locale) }]}>
   <PageHeader title={a.headerTitle} lead={a.lead} crumbs={crumbs} />
 
   <section class="section">

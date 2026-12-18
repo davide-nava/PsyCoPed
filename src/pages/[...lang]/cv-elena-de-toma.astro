@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import LinkedInButton from '../../components/LinkedInButton.astro';
+import { getProfessionals } from '../../config/site';
+import { personSchema } from '../../lib/schema';
+import { i18n, getLocaleStaticPaths } from '../../i18n';
+
+export const getStaticPaths = getLocaleStaticPaths;
+
+const { locale, t, l } = i18n(Astro);
+const a = t.about;
+const cv = t.cvDeToma;
+const detoma = getProfessionals(locale).detoma;
+const crumbs = [
+  { name: a.crumb, href: l('/chi-sono') },
+  { name: cv.crumb, href: l('/cv-elena-de-toma') },
+];
+const backBtnClass =
+  'inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-white px-5 py-2.5 text-sm font-semibold text-navy-900 no-underline transition-colors hover:border-navy-800 hover:bg-sage-100';
+---
+
+<BaseLayout
+  title={cv.title}
+  description={cv.description}
+  pageType="ProfilePage"
+  crumbs={crumbs}
+  schemas={[{ '@context': 'https://schema.org', ...personSchema('detoma', locale) }]}
+>
+  <PageHeader title={cv.headerTitle} lead={cv.lead} eyebrow={cv.eyebrow} crumbs={crumbs} />
+
+  <section class="section bg-surface" aria-labelledby="cv-detoma-heading">
+    <div class="container-page">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <a class={backBtnClass} href={l('/chi-sono')}>
+          <span aria-hidden="true">←</span>
+          <span>{cv.backToAbout}</span>
+        </a>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a class="btn btn-primary" href={l(`/prenota?professional=${detoma.id}`)}>
+            {a.bookWith} {detoma.shortName}
+          </a>
+          {detoma.linkedin && (
+            <LinkedInButton href={detoma.linkedin} label={a.linkedinLabel} newTabText={t.common.newTab} bgClass="bg-white" />
+          )}
+        </div>
+      </div>
+
+      <h2 id="cv-detoma-heading" class="sr-only">{cv.headerTitle}</h2>
+
+      <article class="card mt-8 bg-white p-6 sm:p-10">
+        <div class="prose-clinic max-w-none text-ink">
+          {locale === 'it' ? (
+            <>
+              <p>
+                Laureata in Psicologia Clinica e di Comunità presso l’Università degli Studi di Padova, ha maturato un’esperienza professionale ultraventennale nell’ambito della neuropsicologia clinica, occupandosi di valutazione diagnostica e riabilitazione delle funzioni cognitive.
+              </p>
+              <p>
+                Nel corso della sua attività professionale ha esteso le proprie competenze neuropsicologiche all’età evolutiva, approfondendo l’ambito dei Disturbi Specifici dell’Apprendimento (DSA) attraverso il conseguimento di un Master presso APL.
+              </p>
+              <p>
+                Attualmente si occupa della valutazione del profilo cognitivo e neuropsicologico di bambini e adolescenti con difficoltà di apprendimento, sospetti Disturbi Specifici dell’Apprendimento e altri disturbi del neurosviluppo.
+              </p>
+              <p>
+                È componente dell’équipe multidisciplinare n. 50 di StudiFurini, autorizzata da ATS Insubria al rilascio delle prime certificazioni diagnostiche di DSA. Nell’ambito dell’équipe si occupa sia dei percorsi di prima certificazione sia dell’aggiornamento delle certificazioni già in essere.
+              </p>
+              <p>
+                Parallelamente, svolge, da più di vent'anni, attività clinica e riabilitativa rivolta alla popolazione adulta e anziana, con particolare attenzione alla valutazione delle funzioni cognitive in presenza di patologie neurologiche, cerebrovascolari e neurodegenerative.
+              </p>
+              <p>
+                La sua attività comprende la somministrazione e l’interpretazione di test neuropsicologici standardizzati, la definizione del profilo cognitivo individuale e la progettazione di interventi personalizzati di riabilitazione e stimolazione cognitiva, finalizzati al recupero, al mantenimento e alla valorizzazione delle abilità residue, alla promozione dell’autonomia e al miglioramento della qualità di vita della persona.
+              </p>
+              <p>
+                Il suo approccio professionale si caratterizza per l’integrazione delle competenze psicologiche e neuropsicologiche, l’attenzione ai bisogni individuali e la collaborazione con le diverse figure professionali coinvolte nel percorso diagnostico e riabilitativo.
+              </p>
+            </>
+          ) : (
+            <>
+              <p>
+                Graduated in Clinical and Community Psychology at the University of Padua, she has over twenty years of professional experience in clinical neuropsychology, focusing on diagnostic assessment and rehabilitation of cognitive functions.
+              </p>
+              <p>
+                Throughout her professional career, she has extended her neuropsychological expertise to child and adolescent development, specialising in Specific Learning Disorders (SLD) by completing a Master’s degree at APL.
+              </p>
+              <p>
+                She currently conducts cognitive and neuropsychological profile assessments for children and adolescents with learning difficulties, suspected Specific Learning Disorders and other neurodevelopmental disorders.
+              </p>
+              <p>
+                She is a member of StudiFurini multidisciplinary team no. 50, authorised by ATS Insubria to issue initial diagnostic SLD certifications. Within the team, she handles both initial certification pathways and the updating of existing certifications.
+              </p>
+              <p>
+                Alongside this, for more than twenty years she has carried out clinical and rehabilitative work with adult and older adult populations, with particular focus on assessing cognitive functions in the presence of neurological, cerebrovascular and neurodegenerative conditions.
+              </p>
+              <p>
+                Her work includes administering and interpreting standardised neuropsychological tests, defining individual cognitive profiles and designing personalised cognitive rehabilitation and stimulation interventions aimed at recovering, maintaining and enhancing residual abilities, promoting autonomy and improving the person’s quality of life.
+              </p>
+              <p>
+                Her professional approach is characterised by the integration of psychological and neuropsychological expertise, attention to individual needs and collaboration with the various professionals involved in the diagnostic and rehabilitative pathway.
+              </p>
+            </>
+          )}
+        </div>
+      </article>
+
+      <div class="mt-10 flex justify-start">
+        <a class={backBtnClass} href={l('/chi-sono')}>
+          <span aria-hidden="true">←</span>
+          <span>{cv.backToAbout}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
