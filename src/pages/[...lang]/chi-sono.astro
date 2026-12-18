@@ -34,7 +34,7 @@ const teamPhotos = {
   <PageHeader title={a.headerTitle} lead={a.lead} crumbs={crumbs} />
 
   <section class="section">
-    <div class="container-page grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+    <div class="container-page grid gap-8 md:grid-cols-2">
       {Object.values(professionals).map((p) => (
         <article id={p.id} class="card flex flex-col" aria-labelledby={`${p.id}-name`}>
           {teamPhotos[p.id] && (
@@ -44,7 +44,7 @@ const teamPhotos = {
                 alt={`${p.name} - ${p.title}`}
                 format="webp"
                 widths={[360, 540, 720, 900]}
-                sizes="(max-width: 767px) calc(100vw - 2.5rem), (max-width: 1023px) 45vw, 360px"
+                sizes="(max-width: 767px) calc(100vw - 2.5rem), (max-width: 1151px) 45vw, 540px"
                 class="block h-auto w-full"
               />
             </div>
