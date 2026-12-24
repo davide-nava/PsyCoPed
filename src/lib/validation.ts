@@ -23,8 +23,8 @@ export interface BookingPayload {
   service: string;
   format: 'studio' | 'online';
   professional: 'provini' | 'coccia' | 'sola' | 'detoma' | 'any';
-  date: string; // YYYY-MM-DD
-  time: string; // HH:MM
+  date?: string; // YYYY-MM-DD
+  time?: string; // HH:MM
   name: string;
   email: string;
   phone: string;
@@ -62,8 +62,8 @@ export function validateBooking(p: Partial<BookingPayload>, m: ValidationMessage
   if (!p.service) e.service = m.service;
   if (p.format !== 'studio' && p.format !== 'online') e.format = m.format;
   if (!p.professional) e.professional = m.professional;
-  if (!p.date || !/^\d{4}-\d{2}-\d{2}$/.test(p.date)) e.date = m.date;
-  if (!p.time || !/^\d{2}:\d{2}$/.test(p.time)) e.time = m.time;
+  if (p.date && !/^\d{4}-\d{2}-\d{2}$/.test(p.date)) e.date = m.date;
+  if (p.time && !/^\d{2}:\d{2}$/.test(p.time)) e.time = m.time;
   if (!p.name || p.name.trim().length < 2) e.name = m.name;
   if (!p.email || !EMAIL.test(p.email.trim())) e.email = m.email;
   if (!p.phone || !PHONE.test(p.phone.trim())) e.phone = m.phone;

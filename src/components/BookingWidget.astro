@@ -30,10 +30,6 @@ const contactFields = [
   data-professionals={JSON.stringify({ provini: professionals.provini.name, coccia: professionals.coccia.name, sola: professionals.sola.name, detoma: professionals.detoma.name })}
   data-preset={presetService} data-t={JSON.stringify(clientT)}>
 
-  <div class="border-b border-amber-300 bg-amber-50 px-6 py-3 text-sm text-amber-950" role="note">
-    <strong>{b.sampleStrong}</strong> {b.sampleText}
-  </div>
-
   <ol class="flex flex-wrap gap-2 border-b border-line bg-sage-100 px-6 py-4 text-sm" aria-label={b.progress} id="booking-progress">
     {b.steps.map((s, i) => (
       <li data-step-indicator={i + 1} class="flex items-center gap-2 rounded-full px-3 py-1 font-medium">
@@ -90,29 +86,7 @@ const contactFields = [
       </fieldset>
     </section>
 
-    <section data-step="4" aria-labelledby="bk-h4" hidden>
-      <h2 id="bk-h4" class="!text-2xl" tabindex="-1">{b.h4}</h2>
-      <div class="mt-5 grid gap-8 md:grid-cols-[minmax(0,22rem)_1fr]">
-        <div>
-          <div class="mb-3 flex items-center justify-between">
-            <button type="button" id="cal-prev" class="btn btn-secondary !min-h-11 !px-4 !py-1" aria-label={b.prevMonth}>←</button>
-            <p id="cal-title" class="font-serif text-lg font-semibold" aria-live="polite"></p>
-            <button type="button" id="cal-next" class="btn btn-secondary !min-h-11 !px-4 !py-1" aria-label={b.nextMonth}>→</button>
-          </div>
-          <div class="grid grid-cols-7 gap-1 text-center text-xs font-semibold uppercase text-slate-600" aria-hidden="true">
-            {b.weekdays.map((d) => <span>{d}</span>)}
-          </div>
-          <div id="cal-grid" class="mt-1 grid grid-cols-7 gap-1" role="group" aria-labelledby="cal-title"></div>
-          <p class="hint">{b.availableHint}</p>
-        </div>
-        <div>
-          <p id="slots-title" class="font-semibold">{b.pickDayFirst}</p>
-          <div id="slots" class="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-labelledby="slots-title"></div>
-        </div>
-      </div>
-    </section>
-
-    <section data-step="5" aria-labelledby="bk-h5" hidden>
+    <section data-step="4" aria-labelledby="bk-h5" hidden>
       <h2 id="bk-h5" class="!text-2xl" tabindex="-1">{b.h5}</h2>
       <p id="bk-summary" class="mt-3 rounded-xl bg-sage-100 p-4 font-medium"></p>
       <p class="mt-4 rounded-xl border-2 border-amber-400 bg-amber-50 p-4 text-amber-950" role="note"><strong>{b.sensitiveWarning}</strong></p>
@@ -170,17 +144,6 @@ const contactFields = [
     makeLink,
   } from '../lib/dom';
   import { site } from '../config/site';
-  import { downloadBookingIcs } from '../utils/ics';
-  import {
-    fetchAgendaFeed,
-    getAvailableSlotsForDate,
-    agendaConfig,
-    sessionLocations,
-    toISODate,
-    type OccupiedSlot,
-    type SessionFormat,
-    type Slot,
-  } from '../data/agenda';
   import type { Dict } from '../i18n/it';
 
   const root = document.getElementById('booking') as HTMLElement;
@@ -191,85 +154,15 @@ const contactFields = [
   const B = T.booking;
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
-  const state = { step: 1, month: new Date(), date: '', time: '', resolvedPro: '' };
-  state.month.setDate(1);
-  const TOTAL = 5;
-  /** Occupied slots merged at runtime from PUBLIC_AGENDA_FEED_URL (empty without a feed). */
-  let feed: OccupiedSlot[] = [];
-  const pad = (n: number) => String(n).padStart(2, '0');
-  const iso = (y: number, m: number, d: number) => `${y}-${pad(m + 1)}-${pad(d)}`;
+  const state = { step: 1 };
+  const TOTAL = 4;
   const val = (name: string) => (form.elements.namedItem(name) as RadioNodeList | HTMLInputElement)?.value ?? '';
-  const fmtDate = (s: string) => new Date(s + 'T12:00:00').toLocaleDateString(T.dateLocale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   const selectedService = () => services.find((s) => s.id === val('service'));
-
-  /** Free slots for a date given service, format and professional (or the union for "any"). */
-  function slotsFor(date: string): Slot[] {
-    return getAvailableSlotsForDate(date, {
-      professional: (val('professional') || 'any') as 'any' | 'provini' | 'coccia' | 'sola' | 'detoma',
-      format: (val('format') || undefined) as SessionFormat | undefined,
-      minutes: selectedService()?.minutes,
-      extraOccupied: feed,
-    });
-  }
-  const hasSlots = (date: string) => slotsFor(date).length > 0;
-
-  function firstAvailableDate(): string {
-    const start = new Date();
-    for (let i = 0; i <= agendaConfig.horizonDays; i++) {
-      const d = toISODate(new Date(start.getFullYear(), start.getMonth(), start.getDate() + i));
-      if (hasSlots(d)) return d;
-    }
-    return '';
-  }
-
-  function renderCalendar() {
-    const y = state.month.getFullYear(), m = state.month.getMonth();
-    $('cal-title').textContent = state.month.toLocaleDateString(T.dateLocale, { month: 'long', year: 'numeric' });
-    const first = (new Date(y, m, 1).getDay() + 6) % 7; // Monday first
-    const days = new Date(y, m + 1, 0).getDate();
-    const grid = $('cal-grid');
-    grid.replaceChildren();
-    for (let i = 0; i < first; i++) grid.append(document.createElement('span'));
-    for (let d = 1; d <= days; d++) {
-      const date = iso(y, m, d);
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = String(d);
-      const ok = hasSlots(date);
-      b.disabled = !ok;
-      b.setAttribute('aria-label', `${fmtDate(date)}${ok ? '' : B.unavailable}`);
-      b.setAttribute('aria-pressed', String(state.date === date));
-      b.className = 'min-h-11 rounded-lg text-base font-medium ' + (state.date === date ? 'bg-navy-800 text-white' : ok ? 'bg-sage-100 hover:bg-sage-200' : 'text-slate-400');
-      b.addEventListener('click', () => { state.date = date; state.time = ''; renderCalendar(); renderSlots(); });
-      grid.append(b);
-    }
-    ($('cal-prev') as HTMLButtonElement).disabled = state.month <= new Date(new Date().getFullYear(), new Date().getMonth(), 1);
-  }
-
-  function renderSlots() {
-    const box = $('slots');
-    box.replaceChildren();
-    if (!state.date) { $('slots-title').textContent = B.pickDayFirst; return; }
-    $('slots-title').textContent = `${B.slotsFor} ${fmtDate(state.date)}`;
-    const slots = slotsFor(state.date);
-    if (!slots.length) { box.textContent = B.noSlots; return; }
-    for (const s of slots) {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.setAttribute('role', 'radio');
-      b.setAttribute('aria-checked', String(state.time === s.time));
-      b.textContent = s.time;
-      b.className = 'min-h-11 min-w-20 rounded-full border-2 px-4 font-semibold ' + (state.time === s.time ? 'border-navy-800 bg-navy-800 text-white' : 'border-teal-600 text-teal-700 hover:bg-sage-100');
-      b.addEventListener('click', () => { state.time = s.time; state.resolvedPro = s.professional; renderSlots(); });
-      box.append(b);
-    }
-  }
-
-  const resolvedPro = () => (val('professional') === 'any' ? state.resolvedPro : val('professional'));
   const formatLabel = () => (val('format') === 'online' ? B.online : B.summaryStudio);
+  const proLabel = () => (val('professional') === 'any' ? B.firstAvailable : (names[val('professional')] ?? ''));
 
   function summaryText() {
-    return `${selectedService()?.label} · ${formatLabel()} · ${names[resolvedPro()]} · ${fmtDate(state.date)} ${B.summaryAt} ${state.time}`;
+    return `${selectedService()?.label} · ${formatLabel()} · ${proLabel()}`;
   }
 
   function showError(msg: string) {
@@ -289,15 +182,7 @@ const contactFields = [
     $('bk-back').hidden = step === 1;
     $('bk-next').hidden = step === TOTAL;
     $('bk-submit').hidden = step !== TOTAL;
-    if (step === 4) {
-      // jump to the month of the first available day
-      if (!state.date) {
-        const first = firstAvailableDate();
-        if (first) state.month = new Date(Number(first.slice(0, 4)), Number(first.slice(5, 7)) - 1, 1);
-      }
-      renderCalendar(); renderSlots();
-    }
-    if (step === 5) $('bk-summary').textContent = summaryText();
+    if (step === TOTAL) $('bk-summary').textContent = summaryText();
     showError('');
     if (focus) form.querySelector<HTMLElement>(`[data-step="${step}"] h2`)?.focus();
   }
@@ -306,22 +191,14 @@ const contactFields = [
     1: () => (val('service') ? '' : B.errService),
     2: () => (val('format') ? '' : B.errFormat),
     3: () => (val('professional') ? '' : B.errPro),
-    4: () => (state.date && state.time ? '' : B.errSlot),
   };
 
   $('bk-next').addEventListener('click', () => {
     const err = stepErrors[state.step]?.() ?? '';
     if (err) return showError(err);
-    if (state.step === 3) { state.date = ''; state.time = ''; }
     go(state.step + 1);
   });
   $('bk-back').addEventListener('click', () => go(state.step - 1));
-  form.addEventListener('change', (e) => {
-    const name = (e.target as HTMLInputElement).name;
-    if (name === 'professional' || name === 'format' || name === 'service') { state.date = ''; state.time = ''; }
-  });
-  $('cal-prev').addEventListener('click', () => { state.month = new Date(state.month.getFullYear(), state.month.getMonth() - 1, 1); renderCalendar(); });
-  $('cal-next').addEventListener('click', () => { state.month = new Date(state.month.getFullYear(), state.month.getMonth() + 1, 1); renderCalendar(); });
 
   /** Plain-text summary used for the mailto body and the clipboard. */
   function requestText(payload: BookingPayload) {
@@ -356,19 +233,6 @@ const contactFields = [
       body.append(actions, contacts);
     }
 
-    const ics = makeEl('button', B.downloadIcs, 'btn btn-secondary');
-    ics.type = 'button';
-    ics.addEventListener('click', () => downloadBookingIcs({
-      date: payload.date,
-      time: payload.time,
-      durationMinutes: selectedService()?.minutes ?? agendaConfig.sessionMinutes,
-      serviceLabel: selectedService()?.label ?? '',
-      professionalName: names[payload.professional] ?? '',
-      formatLabel: formatLabel(),
-      location: sessionLocations[payload.format][T.locale],
-      labels: { summary: B.icsSummary, pendingNotice: B.icsPending, service: B.icsService, professional: B.icsProfessional, format: B.icsFormat },
-    }));
-    body.append(ics, makeEl('p', B.icsHint, 'text-sm text-slate-600'));
     form.hidden = true; $('booking-done').hidden = false; $('booking-done').focus();
   }
 
@@ -377,8 +241,8 @@ const contactFields = [
     e.preventDefault();
     const d = new FormData(form);
     const payload: BookingPayload = {
-      service: val('service'), format: val('format') as BookingPayload['format'], professional: resolvedPro() as BookingPayload['professional'],
-      date: state.date, time: state.time, name: String(d.get('name') || ''), email: String(d.get('email') || ''),
+      service: val('service'), format: val('format') as BookingPayload['format'], professional: val('professional') as BookingPayload['professional'],
+      name: String(d.get('name') || ''), email: String(d.get('email') || ''),
       phone: String(d.get('phone') || ''), note: String(d.get('note') || ''), consent: d.has('consent'), policy: d.has('policy'),
       website: String(d.get('website') || ''), locale: T.locale,
     };
@@ -410,7 +274,7 @@ const contactFields = [
   });
 
   $('bk-restart').addEventListener('click', () => {
-    form.reset(); state.date = ''; state.time = ''; form.hidden = false; $('booking-done').hidden = true; go(1);
+    form.reset(); form.hidden = false; $('booking-done').hidden = true; go(1);
   });
 
   // Presets from the URL (service and professional ids only: never personal data).
@@ -424,10 +288,4 @@ const contactFields = [
     (form.querySelector(`input[name=professional][value="${presetPro}"]`) as HTMLInputElement | null)?.click();
   }
   go(1, false);
-
-  // Optional runtime merge of occupied slots; the static agenda is used when the feed is missing or fails.
-  fetchAgendaFeed(site.endpoints.agendaFeed).then((slots) => {
-    feed = slots;
-    if (state.step === 4) { renderCalendar(); renderSlots(); }
-  });
 </script>

@@ -1,7 +1,14 @@
 ---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
 export interface EntryItem {
   title: string;
   description?: string;
+  paragraphs?: string[];
+  quote?: string;
+  image?: ImageMetadata;
+  imageAlt?: string;
   url?: string;
 }
 
@@ -17,10 +24,34 @@ const { items, linkLabel, newTabText } = Astro.props;
 <ul class="space-y-5">
   {items.map((item) => (
     <li class="card">
-      <h2 class="!text-xl">{item.title}</h2>
-      {item.description && <p class="mt-2">{item.description}</p>}
+      <h2 class="!text-2xl">{item.title}</h2>
+      {item.image && (
+        <div class="mt-4 overflow-hidden rounded-xl border border-line bg-sage-100">
+          <Image
+            src={item.image}
+            alt={item.imageAlt ?? item.title}
+            format="webp"
+            widths={[640, 1024]}
+            sizes="(max-width: 768px) 100vw, 832px"
+            class="h-auto w-full object-contain"
+          />
+        </div>
+      )}
+      {item.description && <p class="mt-4">{item.description}</p>}
+      {item.paragraphs && item.paragraphs.length > 0 && (
+        <div class="mt-4 space-y-4">
+          {item.paragraphs.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
+      )}
+      {item.quote && (
+        <blockquote class="mt-4 border-l-4 border-navy-800 pl-4 italic text-slate-700">
+          <p>{item.quote}</p>
+        </blockquote>
+      )}
       {item.url && (
-        <p class="mt-2">
+        <p class="mt-4">
           <a href={item.url} rel="noopener noreferrer" target="_blank">
             {linkLabel}<span class="sr-only">{newTabText}</span>
           </a>
